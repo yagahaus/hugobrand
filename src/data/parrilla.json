@@ -3,66 +3,18 @@
   "description": "Deadlines: Material para el diseñador",
   "deadlines": [
     {
-      "date": "2026-11-20",
+      "date": "2026-12-01",
       "task": "Planeación de nueva estrategia."
     }
   ],
   "posts": [
     {
-      "date": "2026-11-17",
-      "type": "Video",
-      "category": "Hugo Fest",
-      "title": "Sondeo con emprendedores (Parte 1)",
-      "description": "Video corto / Reel con sondeos a emprendedores locales contando cómo comenzaron y su experiencia en el evento.",
-      "note": "Visibilizar las historias detrás de los negocios locales."
-    },
-    {
-      "date": "2026-11-18",
+      "date": "2026-12-01",
       "type": "Imagen fija",
       "category": "Posicionamiento Personal",
       "title": "Recordatorio del Buzón Ciudadano",
       "description": "Queremos escucharte, cuéntanos qué pasa en tu colonia a través del enlace.",
       "note": "Mantener viva la interacción y escucha activa."
-    },
-    {
-      "date": "2026-11-18",
-      "type": "Video",
-      "category": "Hugo Fest",
-      "title": "Sondeo con emprendedores (Parte 2)",
-      "description": "Segunda entrega de video corto / Reel con sondeos e historias de los emprendimientos participantes.",
-      "note": "Consolidar la conexión con el comercio local."
-    },
-    {
-      "date": "2026-11-19",
-      "type": "Video",
-      "category": "Hugo Fest",
-      "title": "Sondeo con emprendedores (Parte 3)",
-      "description": "Tercera y última entrega de video corto / Reel con sondeos y agradecimientos de emprendedores.",
-      "note": "Cierre de la serie de historias de emprendimiento."
-    },
-    {
-      "date": "2026-11-20",
-      "type": "Imagen fija",
-      "category": "Efeméride",
-      "title": "Revolución Mexicana",
-      "description": "Conmemoración histórica nacional.",
-      "note": "Presencia institucional y cívica."
-    },
-    {
-      "date": "2026-11-22",
-      "type": "Imagen fija",
-      "category": "Efeméride",
-      "title": "Día del Músico",
-      "description": "Felicitación especial a los músicos y artistas de la región.",
-      "note": "Conexión con el gremio artístico local."
-    },
-    {
-      "date": "2026-11-25",
-      "type": "Imagen fija",
-      "category": "Efeméride",
-      "title": "Día Naranja",
-      "description": "Jornada de concientización y erradicación de la violencia.",
-      "note": "Mensaje social con causa."
     },
     {
       "date": "2026-12-03",
@@ -71,14 +23,6 @@
       "title": "Día Internacional de las Personas con Discapacidad",
       "description": "Mensaje de inclusión y accesibilidad.",
       "note": "Empatía e inclusión comunitaria."
-    },
-    {
-      "date": "2026-12-07",
-      "type": "Imagen fija",
-      "category": "Efeméride",
-      "title": "Día del Ferrocarrilero",
-      "description": "Homenaje a la historia ferroviaria.",
-      "note": "Identidad e historia local."
     },
     {
       "date": "2026-12-08",
@@ -127,14 +71,6 @@
       "title": "Video de buenos deseos del fin de año",
       "description": "Recuento y agradecimiento de cierre de año.",
       "note": "Balance y proyección hacia el futuro."
-    },
-    {
-      "date": "2027-01-01",
-      "type": "Imagen fija",
-      "category": "Efeméride",
-      "title": "Imagen de Año Nuevo",
-      "description": "Bienvenida al nuevo ciclo.",
-      "note": "Optimismo y arranque de año."
     }
   ]
 }
