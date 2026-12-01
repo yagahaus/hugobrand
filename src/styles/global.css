@@ -270,6 +270,15 @@ h1, h2, h3, h4 {
   overflow-wrap: break-word;
 }
 
+.hero-title2 {
+  color: #FFFFFF !important;
+  font-size: clamp(3rem, 4vw, 6rem);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
 /* BLOQUE PRINCIPAL DE CONTENIDO */
 .content-block {
   border-radius: var(--radius-card, 24px);
