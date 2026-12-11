@@ -1,0 +1,1910 @@
+---
+// Mockup interactivo autocontenido para demostración en vivo
+// Ubicación sugerida: src/pages/activismo-demo.astro
+const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>{pageTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fondo animado con partículas y resplandores naranja MC -->
+    <div class="bg-canvas" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Barra flotante superior para saltar entre pantallas durante la presentación -->
+    <nav class="demo-switcher" aria-label="Navegación de pantallas">
+      <button class="nav-pill active" data-target="screen-home">Inicio</button>
+      <button class="nav-pill" data-target="screen-citizen">Ciudadano</button>
+      <button class="nav-pill" data-target="screen-business">Empresas</button>
+      <button class="nav-pill nav-admin" data-target="screen-admin">Admin · Hugo Álvarez</button>
+    </nav>
+
+    <main class="app-shell">
+      <!-- =========================================================
+           PANTALLA 0: PORTADA / LAUNCHER DEL PROGRAMA
+      ========================================================== -->
+      <section id="screen-home" class="screen active">
+        <div class="hero-card glass-panel">
+          <div class="badge-live">
+            <span class="pulse-dot"></span>
+            <span>PLATAFORMA DE TERRITORIO · SALINA CRUZ</span>
+          </div>
+
+          <h1 class="hero-title">
+            Escucha Activa &amp; <span class="text-highlight">Captura Ciudadana</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Herramienta móvil de levantamiento en campo, diagnóstico por colonia y vinculación con el sector productivo del puerto.
+          </p>
+
+          <div class="mode-grid">
+            <button class="mode-card" id="btn-start-citizen">
+              <div class="mode-icon">📣</div>
+              <div class="mode-info">
+                <strong>Brigada Ciudadana</strong>
+                <span>Reporte vecinal por colonia, edad, WhatsApp y nota de voz.</span>
+              </div>
+              <span class="arrow">→</span>
+            </button>
+
+            <button class="mode-card" id="btn-start-business">
+              <div class="mode-icon">🏪</div>
+              <div class="mode-info">
+                <strong>Vinculación Empresarial</strong>
+                <span>Diagnóstico de comercios locales, trámites y apertura de negocios.</span>
+              </div>
+              <span class="arrow">→</span>
+            </button>
+
+            <button class="mode-card mode-card-dark" id="btn-start-admin">
+              <div class="mode-icon">📊</div>
+              <div class="mode-info">
+                <strong>Panel Interno · Activismo Hugo Álvarez</strong>
+                <span>Avance del padrón (30%), ranking de brigadistas y top colonias.</span>
+              </div>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 1: FORMULARIO CIUDADANO (WIZARD INTERACTIVO)
+      ========================================================== -->
+      <section id="screen-citizen" class="screen">
+        <div class="wizard-container glass-panel">
+          <div class="wizard-header">
+            <span class="step-tag" id="cit-step-label">PASO 1 DE 3 · IDENTIFICACIÓN</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="cit-progress" style="width: 33.3%"></div>
+            </div>
+          </div>
+
+          <!-- PASO 1: Nombre -> Edad -> WhatsApp -> Colonia -->
+          <div class="wizard-step active" id="cit-step-1">
+            <h2 class="step-question" id="cit-greeting">Hola, ¿cómo te llamas?</h2>
+            <p class="step-hint">Tu voz cuenta para transformar tu colonia en Salina Cruz.</p>
+
+            <div class="field-group">
+              <label for="cit-name">Tu nombre completo</label>
+              <input
+                type="text"
+                id="cit-name"
+                class="input-xl"
+                placeholder="Ej. María Fernanda López"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="two-cols reveal-row" id="cit-extra-fields">
+              <div class="field-group">
+                <label for="cit-age">Edad</label>
+                <input
+                  type="number"
+                  id="cit-age"
+                  class="input-lg"
+                  placeholder="Ej. 34"
+                  min="18"
+                  max="99"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="cit-whatsapp">WhatsApp (10 dígitos)</label>
+                <input
+                  type="tel"
+                  id="cit-whatsapp"
+                  class="input-lg"
+                  placeholder="971 123 4567"
+                  maxlength="14"
+                />
+              </div>
+            </div>
+
+            <div class="field-group reveal-row" id="cit-colonia-row">
+              <label for="cit-colonia">Colonia o Barrio en Salina Cruz</label>
+              <select id="cit-colonia" class="input-lg">
+                <option value="Barrio Espinal">Barrio Espinal</option>
+                <option value="Colonia Cuauhtémoc">Colonia Cuauhtémoc</option>
+                <option value="Hidalgo Oriente">Hidalgo Oriente</option>
+                <option value="Colonia Petrolera">Colonia Petrolera</option>
+                <option value="Cantarranas">Cantarranas</option>
+                <option value="Colonia Guadalupe">Colonia Guadalupe</option>
+                <option value="San Pablo Sur">San Pablo Sur</option>
+                <option value="Salinas del Marqués">Salinas del Marqués</option>
+              </select>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" data-goto="screen-home">← Inicio</button>
+              <button type="button" class="btn-primary" id="cit-next-1">Continuar →</button>
+            </div>
+          </div>
+
+          <!-- PASO 2: ¿Cuál es el problema en tu colonia? (6 opciones) -->
+          <div class="wizard-step" id="cit-step-2">
+            <h2 class="step-question">
+              <span id="cit-name-echo">Vecino</span>, ¿cuál es el principal problema en tu colonia?
+            </h2>
+            <p class="step-hint">Selecciona la prioridad que más afecta a tu familia.</p>
+
+            <div class="options-grid" id="cit-problem-grid">
+              <button type="button" class="option-tile selected" data-value="Falta de agua potable">
+                <span class="tile-emoji">💧</span>
+                <span class="tile-title">Falta de agua potable</span>
+                <span class="tile-desc">Tandeo irregular o baja presión</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Alumbrado público">
+                <span class="tile-emoji">💡</span>
+                <span class="tile-title">Alumbrado público</span>
+                <span class="tile-desc">Calles oscuras y luminarias fundidas</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Baches y pavimentación">
+                <span class="tile-emoji">🛣️</span>
+                <span class="tile-title">Baches y calles</span>
+                <span class="tile-desc">Accesos dañados y terracería</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Seguridad y vigilancia">
+                <span class="tile-emoji">🛡️</span>
+                <span class="tile-title">Seguridad vecinal</span>
+                <span class="tile-desc">Falta de rondines en la zona</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Recolección de basura">
+                <span class="tile-emoji">🚛</span>
+                <span class="tile-title">Recolección de basura</span>
+                <span class="tile-desc">Retraso en rutas y focos rojos</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Drenaje y fugas">
+                <span class="tile-emoji">🚰</span>
+                <span class="tile-title">Drenaje y fugas</span>
+                <span class="tile-desc">Aguas negras y alcantarillas tapadas</span>
+              </button>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" id="cit-prev-2">← Atrás</button>
+              <button type="button" class="btn-primary" id="cit-next-2">Siguiente →</button>
+            </div>
+          </div>
+
+          <!-- PASO 3: Escríbelo o graba tu mensaje con voz -->
+          <div class="wizard-step" id="cit-step-3">
+            <h2 class="step-question">Cuéntanos los detalles</h2>
+            <p class="step-hint">Escribe tu mensaje o mantén presionado el micrófono para grabar tu reporte por voz.</p>
+
+            <div class="voice-box" id="cit-voice-box">
+              <button type="button" class="mic-btn" id="cit-mic-btn" aria-label="Grabar nota de voz">
+                <span class="mic-ring"></span>
+                <span class="mic-icon">🎙️</span>
+              </button>
+              <div class="voice-meta">
+                <strong id="cit-voice-status">Toca para grabar mensaje de voz</strong>
+                <span id="cit-voice-timer">00:00 · Audio directo a coordinación</span>
+              </div>
+              <div class="wave-bars" id="cit-waves" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="cit-message">O escríbelo aquí</label>
+              <textarea
+                id="cit-message"
+                rows="3"
+                class="input-lg"
+                placeholder="Ej. En la calle principal llevamos dos semanas sin suministro regular de agua..."
+              ></textarea>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" id="cit-prev-3">← Atrás</button>
+              <button type="button" class="btn-primary btn-submit" id="cit-submit">Enviar reporte ✓</button>
+            </div>
+          </div>
+
+          <!-- PASO 4: PANTALLA DE ÉXITO -->
+          <div class="wizard-step success-step" id="cit-step-success">
+            <div class="success-check">✓</div>
+            <h2 class="success-title">¡Gracias, <span id="cit-success-name">Ciudadano</span>!</h2>
+            <p class="success-copy">
+              Tu reporte sobre <strong id="cit-success-issue">Falta de agua potable</strong> en
+              <strong id="cit-success-colonia">Barrio Espinal</strong> quedó registrado en el sistema territorial.
+            </p>
+
+            <div class="folio-card">
+              <span>FOLIO DE SEGUIMIENTO</span>
+              <strong id="cit-folio">#SC-2026-841</strong>
+              <small>Confirmación lista para enviarse vía WhatsApp</small>
+            </div>
+
+            <div class="wizard-actions center-actions">
+              <button type="button" class="btn-ghost" id="cit-reset">Nuevo registro</button>
+              <button type="button" class="btn-primary" data-goto="screen-admin">Ver reflejado en Panel Admin →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 2: VINCULACIÓN EMPRESARIAL
+      ========================================================== -->
+      <section id="screen-business" class="screen">
+        <div class="wizard-container glass-panel">
+          <div class="wizard-header">
+            <span class="step-tag">VINCULACIÓN EMPRESARIAL · SALINA CRUZ</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="biz-progress" style="width: 50%"></div>
+            </div>
+          </div>
+
+          <!-- PASO 1 EMPRESARIAL -->
+          <div class="wizard-step active" id="biz-step-1">
+            <h2 class="step-question">Impulso a Comercios y Emprendedores</h2>
+            <p class="step-hint">¿Qué problema enfrenta tu negocio hoy o deseas abrir uno nuevo?</p>
+
+            <div class="two-cols">
+              <div class="field-group">
+                <label for="biz-name">Tu nombre</label>
+                <input type="text" id="biz-name" class="input-lg" placeholder="Ej. Carlos Mendoza" />
+              </div>
+              <div class="field-group">
+                <label for="biz-business-name">Nombre o giro del negocio</label>
+                <input type="text" id="biz-business-name" class="input-lg" placeholder="Ej. Refaccionaria / Cafetería" />
+              </div>
+            </div>
+
+            <div class="two-cols">
+              <div class="field-group">
+                <label for="biz-age">Edad</label>
+                <input type="number" id="biz-age" class="input-lg" placeholder="Ej. 38" min="18" max="99" />
+              </div>
+              <div class="field-group">
+                <label for="biz-whatsapp">WhatsApp de contacto</label>
+                <input type="tel" id="biz-whatsapp" class="input-lg" placeholder="971 987 6543" />
+              </div>
+            </div>
+
+            <div class="options-grid compact-grid" id="biz-problem-grid">
+              <button type="button" class="option-tile selected" data-value="Quiero abrir un negocio nuevo">
+                <span class="tile-emoji">🚀</span>
+                <span class="tile-title">Quiero abrir un negocio</span>
+                <span class="tile-desc">Asesoría, licencias y arranque</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Trámites y permisos municipales">
+                <span class="tile-emoji">📋</span>
+                <span class="tile-title">Trámites y permisos</span>
+                <span class="tile-desc">Simplificación y regularización</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Financiamiento y equipamiento">
+                <span class="tile-emoji">💳</span>
+                <span class="tile-title">Crédito y equipamiento</span>
+                <span class="tile-desc">Capital semilla o expansión</span>
+              </button>
+
+              <button type="button" class="option-tile" data-value="Seguridad y servicios en zona comercial">
+                <span class="tile-emoji">🏪</span>
+                <span class="tile-title">Servicios en zona comercial</span>
+                <span class="tile-desc">Alumbrado, agua y seguridad</span>
+              </button>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" data-goto="screen-home">← Inicio</button>
+              <button type="button" class="btn-primary" id="biz-next-1">Siguiente →</button>
+            </div>
+          </div>
+
+          <!-- PASO 2 EMPRESARIAL: Voz / Texto -->
+          <div class="wizard-step" id="biz-step-2">
+            <h2 class="step-question">Detalla tu proyecto o problemática comercial</h2>
+            <p class="step-hint">Graba una nota rápida de voz o escribe qué apoyo necesita tu comercio.</p>
+
+            <div class="voice-box" id="biz-voice-box">
+              <button type="button" class="mic-btn" id="biz-mic-btn" aria-label="Grabar nota empresarial">
+                <span class="mic-ring"></span>
+                <span class="mic-icon">🎙️</span>
+              </button>
+              <div class="voice-meta">
+                <strong id="biz-voice-status">Toca para grabar mensaje de voz</strong>
+                <span id="biz-voice-timer">00:00 · Mesa de Vinculación Empresarial</span>
+              </div>
+              <div class="wave-bars" id="biz-waves" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="biz-message">Descripción del caso</label>
+              <textarea
+                id="biz-message"
+                rows="3"
+                class="input-lg"
+                placeholder="Ej. Busco abrir un local de alimentos en el centro y necesito orientación sobre permisos..."
+              ></textarea>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" id="biz-prev-2">← Atrás</button>
+              <button type="button" class="btn-primary btn-submit" id="biz-submit">Registrar vinculación ✓</button>
+            </div>
+          </div>
+
+          <!-- PASO 3 EMPRESARIAL: Éxito -->
+          <div class="wizard-step success-step" id="biz-step-success">
+            <div class="success-check">✓</div>
+            <h2 class="success-title">¡Vinculación Registrada!</h2>
+            <p class="success-copy">
+              Gracias <strong id="biz-success-name">Emprendedor</strong>. El área de Vinculación Empresarial dará seguimiento a:
+              <strong id="biz-success-issue">Quiero abrir un negocio nuevo</strong>.
+            </p>
+            <div class="folio-card">
+              <span>FOLIO EMPRESARIAL</span>
+              <strong id="biz-folio">#EMP-SC-109</strong>
+              <small>Enlace directo por WhatsApp agendado</small>
+            </div>
+            <div class="wizard-actions center-actions">
+              <button type="button" class="btn-ghost" id="biz-reset">Registrar otro comercio</button>
+              <button type="button" class="btn-primary" data-goto="screen-admin">Ir al Panel Interno →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 3: PANEL INTERNO DE ADMINISTRACIÓN
+           Texto exclusivo: "Activismo Hugo Álvarez" (Sin logos)
+      ========================================================== -->
+      <section id="screen-admin" class="screen">
+        <div class="admin-dashboard">
+          <!-- Encabezado institucional en texto puro -->
+          <header class="admin-topbar glass-panel">
+            <div>
+              <span class="admin-kicker">TABLERO DE CONTROL TERRITORIAL · SALINA CRUZ, OAX.</span>
+              <h2 class="admin-brand-text">Activismo Hugo Álvarez</h2>
+            </div>
+            <div class="admin-kpis-inline">
+              <div class="mini-kpi">
+                <span>Padrón Objetivo</span>
+                <strong>66,135</strong>
+              </div>
+              <div class="mini-kpi highlight">
+                <span>Registros Capturados</span>
+                <strong id="admin-total-captured">19,841</strong>
+              </div>
+            </div>
+          </header>
+
+          <!-- Sub-navegación interna de las 3 vistas solicitadas -->
+          <div class="admin-tabs">
+            <button class="admin-tab active" data-admin-view="view-padron">
+              1. Avance Padrón &amp; Problemáticas
+            </button>
+            <button class="admin-tab" data-admin-view="view-activists">
+              2. Chart de Activistas
+            </button>
+            <button class="admin-tab" data-admin-view="view-colonias">
+              3. Top Colonias Salina Cruz
+            </button>
+          </div>
+
+          <!-- BLOQUE ADMIN A: AVANCE PADRÓN (30%) + MÉTRICA DE FALLAS -->
+          <div class="admin-view active" id="view-padron">
+            <div class="admin-grid-2">
+              <!-- Tarjeta Avance Electoral 30% -->
+              <article class="admin-card glass-panel">
+                <div class="card-head">
+                  <h3>Cobertura del Padrón Electoral</h3>
+                  <span class="pill-tag">Salina Cruz</span>
+                </div>
+
+                <div class="padron-hero">
+                  <div class="donut-ring" style="--pct: 30">
+                    <div class="donut-inner">
+                      <strong>30%</strong>
+                      <span>AVANCE</span>
+                    </div>
+                  </div>
+                  <div class="padron-stats">
+                    <p class="padron-lead">
+                      Hemos logrado el <strong>30% de avance</strong> del padrón electoral de Salina Cruz (<span id="padron-count-text">19,841</span> ciudadanos contactados y georreferenciados).
+                    </p>
+                    <div class="linear-bar">
+                      <div class="linear-fill" style="width: 30%"></div>
+                    </div>
+                    <div class="bar-legend">
+                      <span>Capturado: 30.0%</span>
+                      <span>Meta restante: 70.0%</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Tarjeta Métricas de Problemáticas dentro de ese 30% -->
+              <article class="admin-card glass-panel">
+                <div class="card-head">
+                  <h3>Diagnóstico de Problemáticas (Base 30%)</h3>
+                  <span class="pill-tag">Incidencia reportada</span>
+                </div>
+
+                <div class="metric-bars">
+                  <div class="m-row">
+                    <div class="m-label">
+                      <span>💧 Les falla el agua potable</span>
+                      <strong>34%</strong>
+                    </div>
+                    <div class="m-track"><div class="m-fill" style="width: 34%"></div></div>
+                  </div>
+
+                  <div class="m-row">
+                    <div class="m-label">
+                      <span>💡 Falta de alumbrado público</span>
+                      <strong>25%</strong>
+                    </div>
+                    <div class="m-track"><div class="m-fill" style="width: 25%"></div></div>
+                  </div>
+
+                  <div class="m-row">
+                    <div class="m-label">
+                      <span>🛣️ Baches y pavimentación</span>
+                      <strong>19%</strong>
+                    </div>
+                    <div class="m-track"><div class="m-fill" style="width: 19%"></div></div>
+                  </div>
+
+                  <div class="m-row">
+                    <div class="m-label">
+                      <span>🛡️ Seguridad y vigilancia</span>
+                      <strong>13%</strong>
+                    </div>
+                    <div class="m-track"><div class="m-fill" style="width: 13%"></div></div>
+                  </div>
+
+                  <div class="m-row">
+                    <div class="m-label">
+                      <span>📦 Otros motivos (Drenaje / Basura / Comercio)</span>
+                      <strong>9%</strong>
+                    </div>
+                    <div class="m-track"><div class="m-fill" style="width: 9%"></div></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- BLOQUE ADMIN B: CHART DE ACTIVISTAS (ORDEN DE QUIÉN HA PROMOVIDO MÁS) -->
+          <div class="admin-view" id="view-activists">
+            <article class="admin-card glass-panel">
+              <div class="card-head">
+                <h3>Ranking de Activistas y Promotores</h3>
+                <span class="pill-tag">Ordenado por registros efectivos</span>
+              </div>
+
+              <div class="leaderboard">
+                <div class="leader-row top-1">
+                  <span class="rank-badge">1</span>
+                  <div class="leader-info">
+                    <strong>Paola Domínguez Reyes</strong>
+                    <small>Brigada Centro · Barrios Espinal y Cantarranas</small>
+                  </div>
+                  <div class="leader-bar-wrap">
+                    <div class="leader-bar" style="width: 96%"></div>
+                  </div>
+                  <strong class="leader-count">1,420</strong>
+                </div>
+
+                <div class="leader-row top-2">
+                  <span class="rank-badge">2</span>
+                  <div class="leader-info">
+                    <strong>Jorge Luis Castellanos</strong>
+                    <small>Brigada Oriente · Hidalgo Oriente y Cuauhtémoc</small>
+                  </div>
+                  <div class="leader-bar-wrap">
+                    <div class="leader-bar" style="width: 84%"></div>
+                  </div>
+                  <strong class="leader-count">1,245</strong>
+                </div>
+
+                <div class="leader-row top-3">
+                  <span class="rank-badge">3</span>
+                  <div class="leader-info">
+                    <strong>Mariana Ortiz Villalobos</strong>
+                    <small>Vinculación Empresarial · Corredor Comercial</small>
+                  </div>
+                  <div class="leader-bar-wrap">
+                    <div class="leader-bar" style="width: 75%"></div>
+                  </div>
+                  <strong class="leader-count">1,110</strong>
+                </div>
+
+                <div class="leader-row">
+                  <span class="rank-badge">4</span>
+                  <div class="leader-info">
+                    <strong>Héctor Manuel Pineda</strong>
+                    <small>Brigada Sur · Petrolera y San Pablo Sur</small>
+                  </div>
+                  <div class="leader-bar-wrap">
+                    <div class="leader-bar" style="width: 63%"></div>
+                  </div>
+                  <strong class="leader-count">935</strong>
+                </div>
+
+                <div class="leader-row">
+                  <span class="rank-badge">5</span>
+                  <div class="leader-info">
+                    <strong>Valeria Zárate Cruz</strong>
+                    <small>Brigada Costera · Salinas del Marqués y La Ventosa</small>
+                  </div>
+                  <div class="leader-bar-wrap">
+                    <div class="leader-bar" style="width: 54%"></div>
+                  </div>
+                  <strong class="leader-count">802</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- BLOQUE ADMIN C: TOP COLONIAS DE SALINA CRUZ CON MÁS CAPTURA -->
+          <div class="admin-view" id="view-colonias">
+            <article class="admin-card glass-panel">
+              <div class="card-head">
+                <h3>Top Colonias de Salina Cruz con Mayor Captura</h3>
+                <span class="pill-tag">Actualización en tiempo real</span>
+              </div>
+
+              <div class="colonias-chart" id="colonias-chart-list">
+                <!-- Se renderiza y actualiza dinámicamente con JS -->
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <style>
+      :root {
+        --mc-orange: #ff6b00;
+        --mc-orange-bright: #ff8500;
+        --mc-orange-deep: #d94e00;
+        --mc-amber: #ffaa2b;
+        --ink-dark: #18120e;
+        --ink-muted: #5c4b3e;
+        --surface-white: rgba(255, 255, 255, 0.94);
+        --surface-glass: rgba(255, 255, 255, 0.16);
+        --radius-xl: 28px;
+        --radius-md: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        min-height: 100dvh;
+        background: linear-gradient(135deg, #ff5500 0%, #ff7b00 50%, #ff9900 100%);
+        color: var(--ink-dark);
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Fondo animado */
+      .bg-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.65;
+        animation: floatBlob 14s ease-in-out infinite alternate;
+      }
+
+      .blob-1 {
+        width: 55vw;
+        height: 55vw;
+        background: #ffb347;
+        top: -15%;
+        left: -10%;
+      }
+
+      .blob-2 {
+        width: 50vw;
+        height: 50vw;
+        background: #cc3d00;
+        bottom: -20%;
+        right: -10%;
+        animation-delay: -5s;
+      }
+
+      .blob-3 {
+        width: 35vw;
+        height: 35vw;
+        background: #ffe082;
+        top: 40%;
+        left: 55%;
+        opacity: 0.35;
+        animation-delay: -9s;
+      }
+
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      @keyframes floatBlob {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          transform: translate(4%, 6%) scale(1.1);
+        }
+      }
+
+      /* Switcher superior para demostración */
+      .demo-switcher {
+        position: relative;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.85rem 1rem 0.25rem;
+      }
+
+      .nav-pill {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        color: #fff;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.82rem;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .nav-pill:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+      }
+
+      .nav-pill.active {
+        background: #fff;
+        color: var(--mc-orange-deep);
+        box-shadow: 0 8px 20px rgba(150, 45, 0, 0.25);
+      }
+
+      .nav-pill.nav-admin.active {
+        background: var(--ink-dark);
+        color: #fff;
+        border-color: var(--ink-dark);
+      }
+
+      /* Contenedor principal de pantalla completa */
+      .app-shell {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 1.25rem 2rem;
+      }
+
+      .screen {
+        display: none;
+        width: 100%;
+        max-width: 720px;
+        animation: screenEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .screen#screen-admin {
+        max-width: 1040px;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      @keyframes screenEnter {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .glass-panel {
+        background: var(--surface-white);
+        border-radius: var(--radius-xl);
+        padding: 2rem;
+        box-shadow:
+          0 24px 60px rgba(138, 42, 0, 0.28),
+          0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+      }
+
+      /* Pantalla Inicio */
+      .badge-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #fff1e6;
+        color: var(--mc-orange-deep);
+        font-weight: 800;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        margin-bottom: 1.1rem;
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--mc-orange);
+        box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7);
+        animation: pulseRing 1.6s infinite;
+      }
+
+      @keyframes pulseRing {
+        70% {
+          box-shadow: 0 0 0 9px rgba(255, 107, 0, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.75rem;
+      }
+
+      .text-highlight {
+        color: var(--mc-orange);
+      }
+
+      .hero-subtitle {
+        color: var(--ink-muted);
+        font-size: 1.02rem;
+        line-height: 1.5;
+        margin-bottom: 1.75rem;
+      }
+
+      .mode-grid {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .mode-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        text-align: left;
+        background: #fff8f2;
+        border: 2px solid #ffe0c7;
+        border-radius: 20px;
+        padding: 1.15rem 1.25rem;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.25s ease;
+      }
+
+      .mode-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--mc-orange);
+        box-shadow: 0 12px 24px rgba(255, 107, 0, 0.16);
+      }
+
+      .mode-card-dark {
+        background: var(--ink-dark);
+        border-color: var(--ink-dark);
+        color: #fff;
+      }
+
+      .mode-card-dark .mode-info span {
+        color: #cfc5bd;
+      }
+
+      .mode-icon {
+        font-size: 1.75rem;
+        width: 50px;
+        height: 50px;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border-radius: 14px;
+        flex-shrink: 0;
+      }
+
+      .mode-card-dark .mode-icon {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .mode-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .mode-info strong {
+        font-size: 1.05rem;
+      }
+
+      .mode-info span {
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+
+      .arrow {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--mc-orange);
+      }
+
+      /* Wizard Steps */
+      .wizard-header {
+        margin-bottom: 1.5rem;
+      }
+
+      .step-tag {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--mc-orange-deep);
+        margin-bottom: 0.55rem;
+      }
+
+      .progress-track {
+        height: 7px;
+        background: #ffe8d6;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--mc-orange), var(--mc-amber));
+        border-radius: 999px;
+        transition: width 0.35s ease;
+      }
+
+      .wizard-step {
+        display: none;
+        animation: screenEnter 0.32s ease;
+      }
+
+      .wizard-step.active {
+        display: block;
+      }
+
+      .step-question {
+        font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        margin-bottom: 0.45rem;
+      }
+
+      .step-hint {
+        color: var(--ink-muted);
+        font-size: 0.94rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .field-group {
+        margin-bottom: 1rem;
+      }
+
+      .field-group label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-bottom: 0.4rem;
+      }
+
+      .input-xl,
+      .input-lg {
+        width: 100%;
+        font-family: inherit;
+        border: 2px solid #eadad0;
+        border-radius: 16px;
+        background: #fffcfa;
+        color: var(--ink-dark);
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .input-xl {
+        font-size: 1.25rem;
+        font-weight: 700;
+        padding: 0.95rem 1.1rem;
+      }
+
+      .input-lg {
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 0.82rem 1rem;
+      }
+
+      .input-xl:focus,
+      .input-lg:focus {
+        outline: none;
+        border-color: var(--mc-orange);
+        box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.15);
+      }
+
+      .two-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+      }
+
+      /* 6 Opciones de Problemática */
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .option-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        text-align: left;
+        padding: 0.95rem;
+        border-radius: 18px;
+        border: 2px solid #eee0d6;
+        background: #fff;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .option-tile:hover {
+        border-color: var(--mc-amber);
+        transform: translateY(-2px);
+      }
+
+      .option-tile.selected {
+        background: #fff2e6;
+        border-color: var(--mc-orange);
+        box-shadow: 0 8px 18px rgba(255, 107, 0, 0.16);
+      }
+
+      .tile-emoji {
+        font-size: 1.4rem;
+        margin-bottom: 0.15rem;
+      }
+
+      .tile-title {
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: var(--ink-dark);
+      }
+
+      .tile-desc {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      /* Grabadora de Voz Mockup */
+      .voice-box {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: #fff3e8;
+        border: 2px dashed #ffb580;
+        border-radius: 20px;
+        padding: 1rem 1.15rem;
+        margin-bottom: 1.15rem;
+        transition: all 0.25s ease;
+      }
+
+      .voice-box.recording {
+        background: #ffe3cc;
+        border-style: solid;
+        border-color: var(--mc-orange);
+      }
+
+      .mic-btn {
+        position: relative;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: none;
+        background: var(--mc-orange);
+        color: #fff;
+        font-size: 1.45rem;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(255, 107, 0, 0.35);
+      }
+
+      .voice-box.recording .mic-btn {
+        background: #d92600;
+        animation: pulseRing 1.1s infinite;
+      }
+
+      .voice-meta {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .voice-meta strong {
+        font-size: 0.95rem;
+      }
+
+      .voice-meta span {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .wave-bars {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 26px;
+      }
+
+      .wave-bars span {
+        width: 4px;
+        height: 8px;
+        border-radius: 99px;
+        background: var(--mc-orange);
+        opacity: 0.4;
+      }
+
+      .voice-box.recording .wave-bars span {
+        opacity: 1;
+        animation: eqBounce 0.6s ease-in-out infinite alternate;
+      }
+
+      .voice-box.recording .wave-bars span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .voice-box.recording .wave-bars span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .voice-box.recording .wave-bars span:nth-child(4) {
+        animation-delay: 0.2s;
+      }
+      .voice-box.recording .wave-bars span:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes eqBounce {
+        from {
+          height: 6px;
+        }
+        to {
+          height: 26px;
+        }
+      }
+
+      /* Botones */
+      .wizard-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+
+      .center-actions {
+        justify-content: center;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 0.98rem;
+        padding: 0.9rem 1.45rem;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .btn-primary {
+        border: none;
+        background: linear-gradient(135deg, var(--mc-orange), var(--mc-orange-deep));
+        color: #fff;
+        box-shadow: 0 10px 22px rgba(217, 78, 0, 0.28);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px rgba(217, 78, 0, 0.38);
+      }
+
+      .btn-ghost {
+        border: 2px solid #eadad0;
+        background: transparent;
+        color: var(--ink-muted);
+      }
+
+      .btn-ghost:hover {
+        background: #fff5ed;
+        color: var(--ink-dark);
+      }
+
+      /* Éxito */
+      .success-step {
+        text-align: center;
+        padding: 1rem 0;
+      }
+
+      .success-check {
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+        color: #fff;
+        font-size: 2.2rem;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 1.1rem;
+        box-shadow: 0 14px 28px rgba(22, 163, 74, 0.3);
+      }
+
+      .success-title {
+        font-size: 1.9rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+      }
+
+      .success-copy {
+        color: var(--ink-muted);
+        max-width: 480px;
+        margin: 0 auto 1.35rem;
+        line-height: 1.5;
+      }
+
+      .folio-card {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        background: #fff5ec;
+        border: 1px solid #ffd4b3;
+        padding: 1rem 1.75rem;
+        border-radius: 18px;
+        margin-bottom: 1rem;
+      }
+
+      .folio-card span {
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--mc-orange-deep);
+      }
+
+      .folio-card strong {
+        font-size: 1.45rem;
+        font-weight: 800;
+      }
+
+      .folio-card small {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================================
+         ESTILOS PANEL ADMIN INTERNO
+      ========================================================== */
+      .admin-dashboard {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .admin-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1.35rem 1.75rem;
+      }
+
+      .admin-kicker {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--mc-orange-deep);
+      }
+
+      .admin-brand-text {
+        font-size: 1.65rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink-dark);
+      }
+
+      .admin-kpis-inline {
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .mini-kpi {
+        background: #fff6ef;
+        border: 1px solid #ffe0c7;
+        padding: 0.6rem 1rem;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mini-kpi.highlight {
+        background: var(--mc-orange);
+        border-color: var(--mc-orange);
+        color: #fff;
+      }
+
+      .mini-kpi span {
+        font-size: 0.72rem;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+
+      .mini-kpi strong {
+        font-size: 1.2rem;
+        font-weight: 800;
+      }
+
+      .admin-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .admin-tab {
+        border: none;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.86rem;
+        padding: 0.65rem 1.15rem;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .admin-tab.active {
+        background: #fff;
+        color: var(--ink-dark);
+        box-shadow: 0 8px 20px rgba(120, 35, 0, 0.2);
+      }
+
+      .admin-view {
+        display: none;
+        animation: screenEnter 0.3s ease;
+      }
+
+      .admin-view.active {
+        display: block;
+      }
+
+      .admin-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .admin-card {
+        padding: 1.65rem;
+      }
+
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .card-head h3 {
+        font-size: 1.12rem;
+        font-weight: 800;
+      }
+
+      .pill-tag {
+        background: #fff0e3;
+        color: var(--mc-orange-deep);
+        font-size: 0.74rem;
+        font-weight: 800;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+      }
+
+      /* Dona 30% Padrón */
+      .padron-hero {
+        display: flex;
+        align-items: center;
+        gap: 1.35rem;
+      }
+
+      .donut-ring {
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        background: conic-gradient(var(--mc-orange) calc(var(--pct) * 1%), #ffe5d1 0);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .donut-inner {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .donut-inner strong {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--mc-orange-deep);
+        line-height: 1;
+      }
+
+      .donut-inner span {
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+        margin-top: 0.2rem;
+      }
+
+      .padron-lead {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 0.9rem;
+      }
+
+      .linear-bar {
+        height: 10px;
+        background: #ffe8d6;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 0.45rem;
+      }
+
+      .linear-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--mc-orange), var(--mc-amber));
+        border-radius: 999px;
+      }
+
+      .bar-legend {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      /* Barras de Problemáticas */
+      .metric-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .m-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+      }
+
+      .m-track {
+        height: 9px;
+        background: #f5ebe4;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .m-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--mc-orange-deep), var(--mc-orange));
+        border-radius: 999px;
+      }
+
+      /* Ranking Activistas */
+      .leaderboard {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .leader-row {
+        display: grid;
+        grid-template-columns: 36px 1.4fr 1fr auto;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 0.85rem 1rem;
+        border-radius: 16px;
+        background: #fff9f4;
+        border: 1px solid #ffe6d4;
+      }
+
+      .leader-row.top-1 {
+        background: #fff0e2;
+        border-color: var(--mc-orange);
+      }
+
+      .rank-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: #ffe0c7;
+        color: var(--mc-orange-deep);
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+
+      .top-1 .rank-badge {
+        background: var(--mc-orange);
+        color: #fff;
+      }
+
+      .leader-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .leader-info strong {
+        font-size: 0.95rem;
+      }
+
+      .leader-info small {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .leader-bar-wrap {
+        height: 8px;
+        background: #f3e5dc;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .leader-bar {
+        height: 100%;
+        background: var(--mc-orange);
+        border-radius: 999px;
+      }
+
+      .leader-count {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--mc-orange-deep);
+      }
+
+      /* Top Colonias Chart */
+      .colonias-chart {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      :global(.colonia-row) {
+        display: grid;
+        grid-template-columns: 180px 1fr 70px;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      :global(.colonia-name) {
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      :global(.colonia-track) {
+        height: 14px;
+        background: #f5ebe4;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      :global(.colonia-fill) {
+        height: 100%;
+        background: linear-gradient(90deg, #ff6b00, #ffa62b);
+        border-radius: 999px;
+        transition: width 0.5s ease;
+      }
+
+      :global(.colonia-val) {
+        text-align: right;
+        font-weight: 800;
+        font-size: 0.92rem;
+        color: var(--mc-orange-deep);
+      }
+
+      @media (max-width: 760px) {
+        .glass-panel {
+          padding: 1.35rem;
+          border-radius: 22px;
+        }
+        .two-cols,
+        .options-grid,
+        .admin-grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .padron-hero {
+          flex-direction: column;
+          text-align: center;
+        }
+        .leader-row {
+          grid-template-columns: 32px 1fr auto;
+        }
+        .leader-bar-wrap {
+          display: none;
+        }
+        :global(.colonia-row) {
+          grid-template-columns: 130px 1fr 58px;
+          gap: 0.6rem;
+        }
+      }
+    </style>
+
+    <script>
+      // Estado simulado en memoria para que la demostración reaccione en vivo
+      let totalCaptured = 19841;
+      const coloniasData = [
+        { name: "Barrio Espinal", count: 3420 },
+        { name: "Colonia Cuauhtémoc", count: 2980 },
+        { name: "Hidalgo Oriente", count: 2610 },
+        { name: "Colonia Petrolera", count: 2340 },
+        { name: "Cantarranas", count: 1990 },
+        { name: "Colonia Guadalupe", count: 1750 },
+        { name: "San Pablo Sur", count: 1520 },
+        { name: "Salinas del Marqués", count: 1231 },
+      ];
+
+      // Navegación entre pantallas principales
+      const screens = document.querySelectorAll(".screen");
+      const navPills = document.querySelectorAll(".nav-pill");
+
+      function showScreen(targetId: string) {
+        screens.forEach((s) => s.classList.toggle("active", s.id === targetId));
+        navPills.forEach((p) =>
+          p.classList.toggle("active", p.getAttribute("data-target") === targetId)
+        );
+      }
+
+      navPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const target = pill.getAttribute("data-target");
+          if (target) showScreen(target);
+        });
+      });
+
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-goto");
+          if (target) showScreen(target);
+        });
+      });
+
+      document.getElementById("btn-start-citizen")?.addEventListener("click", () => showScreen("screen-citizen"));
+      document.getElementById("btn-start-business")?.addEventListener("click", () => showScreen("screen-business"));
+      document.getElementById("btn-start-admin")?.addEventListener("click", () => showScreen("screen-admin"));
+
+      // =========================================================
+      // LÓGICA WIZARD CIUDADANO
+      // =========================================================
+      const citNameInput = document.getElementById("cit-name") as HTMLInputElement;
+      const citGreeting = document.getElementById("cit-greeting");
+      const citNameEcho = document.getElementById("cit-name-echo");
+      const citProgress = document.getElementById("cit-progress");
+      const citStepLabel = document.getElementById("cit-step-label");
+      let selectedCitProblem = "Falta de agua potable";
+
+      citNameInput?.addEventListener("input", () => {
+        const val = citNameInput.value.trim();
+        if (citGreeting) {
+          citGreeting.textContent = val ? `¡Hola, ${val}!` : "Hola, ¿cómo te llamas?";
+        }
+      });
+
+      function setCitizenStep(step: number | "success") {
+        document.querySelectorAll("#screen-citizen .wizard-step").forEach((el) => el.classList.remove("active"));
+        if (step === "success") {
+          document.getElementById("cit-step-success")?.classList.add("active");
+          if (citProgress) citProgress.style.width = "100%";
+          if (citStepLabel) citStepLabel.textContent = "REGISTRO COMPLETADO";
+          return;
+        }
+        document.getElementById(`cit-step-${step}`)?.classList.add("active");
+        if (citProgress) citProgress.style.width = `${(step / 3) * 100}%`;
+        if (citStepLabel) {
+          const labels = [
+            "PASO 1 DE 3 · IDENTIFICACIÓN",
+            "PASO 2 DE 3 · PROBLEMÁTICA EN TU COLONIA",
+            "PASO 3 DE 3 · MENSAJE O VOZ",
+          ];
+          citStepLabel.textContent = labels[step - 1];
+        }
+      }
+
+      document.getElementById("cit-next-1")?.addEventListener("click", () => {
+        const name = citNameInput?.value.trim() || "Vecino";
+        if (citNameEcho) citNameEcho.textContent = name.split(" ")[0];
+        setCitizenStep(2);
+      });
+
+      document.getElementById("cit-prev-2")?.addEventListener("click", () => setCitizenStep(1));
+      document.getElementById("cit-next-2")?.addEventListener("click", () => setCitizenStep(3));
+      document.getElementById("cit-prev-3")?.addEventListener("click", () => setCitizenStep(2));
+
+      // Selección de una de las 6 opciones
+      document.querySelectorAll("#cit-problem-grid .option-tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          document.querySelectorAll("#cit-problem-grid .option-tile").forEach((t) => t.classList.remove("selected"));
+          tile.classList.add("selected");
+          selectedCitProblem = tile.getAttribute("data-value") || "Falta de agua potable";
+        });
+      });
+
+      // Simulador de grabación de voz (Ciudadano y Empresarial)
+      function setupVoiceRecorder(btnId: string, boxId: string, statusId: string, timerId: string, textareaId: string, sampleText: string) {
+        const btn = document.getElementById(btnId);
+        const box = document.getElementById(boxId);
+        const status = document.getElementById(statusId);
+        const timer = document.getElementById(timerId);
+        const textarea = document.getElementById(textareaId) as HTMLTextAreaElement;
+        let isRecording = false;
+        let seconds = 0;
+        let interval: number | undefined;
+
+        btn?.addEventListener("click", () => {
+          isRecording = !isRecording;
+          if (isRecording) {
+            seconds = 0;
+            box?.classList.add("recording");
+            if (status) status.textContent = "Grabando voz... toca de nuevo para detener";
+            interval = window.setInterval(() => {
+              seconds++;
+              const secStr = seconds < 10 ? `0${seconds}` : `${seconds}`;
+              if (timer) timer.textContent = `00:${secStr} · Capturando audio...`;
+            }, 1000);
+          } else {
+            window.clearInterval(interval);
+            box?.classList.remove("recording");
+            if (status) status.textContent = "✓ Nota de voz adjuntada correctamente";
+            if (timer) timer.textContent = `Audio guardado (00:${seconds < 10 ? "0" + seconds : seconds}) · Transcripción lista`;
+            if (textarea && !textarea.value.trim()) {
+              textarea.value = sampleText;
+            }
+          }
+        });
+      }
+
+      setupVoiceRecorder(
+        "cit-mic-btn",
+        "cit-voice-box",
+        "cit-voice-status",
+        "cit-voice-timer",
+        "cit-message",
+        "[Nota de voz transcrita] Solicitamos atención urgente en nuestra calle con el suministro y presión de agua potable."
+      );
+
+      // Envío ciudadano -> Actualiza métricas en vivo
+      document.getElementById("cit-submit")?.addEventListener("click", () => {
+        const name = citNameInput?.value.trim() || "Ciudadano";
+        const coloniaSelect = document.getElementById("cit-colonia") as HTMLSelectElement;
+        const colonia = coloniaSelect?.value || "Barrio Espinal";
+
+        const sName = document.getElementById("cit-success-name");
+        const sIssue = document.getElementById("cit-success-issue");
+        const sCol = document.getElementById("cit-success-colonia");
+        const sFolio = document.getElementById("cit-folio");
+
+        if (sName) sName.textContent = name;
+        if (sIssue) sIssue.textContent = selectedCitProblem;
+        if (sCol) sCol.textContent = colonia;
+        if (sFolio) sFolio.textContent = `#SC-2026-${Math.floor(100 + Math.random() * 899)}`;
+
+        // Incrementar contador global y de colonia
+        totalCaptured++;
+        const found = coloniasData.find((c) => c.name === colonia);
+        if (found) found.count++;
+        renderAdminStats();
+
+        setCitizenStep("success");
+      });
+
+      document.getElementById("cit-reset")?.addEventListener("click", () => {
+        if (citNameInput) citNameInput.value = "";
+        if (citGreeting) citGreeting.textContent = "Hola, ¿cómo te llamas?";
+        const msg = document.getElementById("cit-message") as HTMLTextAreaElement;
+        if (msg) msg.value = "";
+        setCitizenStep(1);
+      });
+
+      // =========================================================
+      // LÓGICA VINCULACIÓN EMPRESARIAL
+      // =========================================================
+      let selectedBizProblem = "Quiero abrir un negocio nuevo";
+
+      document.querySelectorAll("#biz-problem-grid .option-tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          document.querySelectorAll("#biz-problem-grid .option-tile").forEach((t) => t.classList.remove("selected"));
+          tile.classList.add("selected");
+          selectedBizProblem = tile.getAttribute("data-value") || "Quiero abrir un negocio nuevo";
+        });
+      });
+
+      function setBizStep(step: 1 | 2 | "success") {
+        document.querySelectorAll("#screen-business .wizard-step").forEach((el) => el.classList.remove("active"));
+        const bar = document.getElementById("biz-progress");
+        if (step === "success") {
+          document.getElementById("biz-step-success")?.classList.add("active");
+          if (bar) bar.style.width = "100%";
+          return;
+        }
+        document.getElementById(`biz-step-${step}`)?.classList.add("active");
+        if (bar) bar.style.width = step === 1 ? "50%" : "85%";
+      }
+
+      document.getElementById("biz-next-1")?.addEventListener("click", () => setBizStep(2));
+      document.getElementById("biz-prev-2")?.addEventListener("click", () => setBizStep(1));
+
+      setupVoiceRecorder(
+        "biz-mic-btn",
+        "biz-voice-box",
+        "biz-voice-status",
+        "biz-voice-timer",
+        "biz-message",
+        "[Nota de voz empresarial] Buscamos acompañamiento para apertura y regularización de comercio local en Salina Cruz."
+      );
+
+      document.getElementById("biz-submit")?.addEventListener("click", () => {
+        const bName = (document.getElementById("biz-name") as HTMLInputElement)?.value.trim() || "Emprendedor";
+        const sName = document.getElementById("biz-success-name");
+        const sIssue = document.getElementById("biz-success-issue");
+        const sFolio = document.getElementById("biz-folio");
+
+        if (sName) sName.textContent = bName;
+        if (sIssue) sIssue.textContent = selectedBizProblem;
+        if (sFolio) sFolio.textContent = `#EMP-SC-${Math.floor(100 + Math.random() * 899)}`;
+
+        totalCaptured++;
+        renderAdminStats();
+        setBizStep("success");
+      });
+
+      document.getElementById("biz-reset")?.addEventListener("click", () => setBizStep(1));
+
+      // =========================================================
+      // LÓGICA PANEL INTERNO: ACTIVISMO HUGO ÁLVAREZ
+      // =========================================================
+      const adminTabs = document.querySelectorAll(".admin-tab");
+      const adminViews = document.querySelectorAll(".admin-view");
+
+      adminTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetView = tab.getAttribute("data-admin-view");
+          adminTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          adminViews.forEach((v) => v.classList.toggle("active", v.id === targetView));
+        });
+      });
+
+      function renderAdminStats() {
+        const totalEl = document.getElementById("admin-total-captured");
+        const padronCountEl = document.getElementById("padron-count-text");
+        const formatted = totalCaptured.toLocaleString("es-MX");
+
+        if (totalEl) totalEl.textContent = formatted;
+        if (padronCountEl) padronCountEl.textContent = formatted;
+
+        const container = document.getElementById("colonias-chart-list");
+        if (!container) return;
+
+        const sorted = [...coloniasData].sort((a, b) => b.count - a.count);
+        const maxVal = sorted[0]?.count || 1;
+
+        container.innerHTML = sorted
+          .map((item) => {
+            const pct = Math.round((item.count / maxVal) * 100);
+            return `
+              <div class="colonia-row">
+                <span class="colonia-name">${item.name}</span>
+                <div class="colonia-track">
+                  <div class="colonia-fill" style="width: ${pct}%"></div>
+                </div>
+                <span class="colonia-val">${item.count.toLocaleString("es-MX")}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      renderAdminStats();
+    </script>
+  </body>
+</html>
