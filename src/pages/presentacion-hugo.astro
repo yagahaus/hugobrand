@@ -1,0 +1,465 @@
+---
+/* src/pages/presentacion-hugo.astro */
+const etapas = [
+  {
+    nombre: '1. Etapa Ciudadana',
+    fechas: '10 Dic – 23 Ene',
+    meta: 15000,
+    insumos: 5000,
+    detalleInsumos: '200 paliacates naranjas genéricos ($1,800) + 2 millares volantes offset ($3,200)',
+  },
+  {
+    nombre: '2. Precampaña',
+    fechas: '24 Ene – 12 Feb',
+    meta: 30000,
+    insumos: 30000,
+    detalleInsumos: 'Colchón mínimo: volantes offset, lonas ($90/m²) y lote paliacates "Precandidato"',
+  },
+  {
+    nombre: '3. Intercampaña',
+    fechas: '13 Feb – 3 May',
+    meta: 0,
+    insumos: 0,
+    detalleInsumos: 'Silencio electoral obligatorio (sin pauta ni reparto)',
+  },
+  {
+    nombre: '4. Campaña',
+    fechas: '4 May – 2 Jun',
+    meta: 60000,
+    insumos: 80000,
+    detalleInsumos: 'Colchón mínimo: lonas, textiles legales y lote fuerte paliacates "Candidato"',
+  },
+];
+
+const totalMeta = etapas.reduce((acc, e) => acc + e.meta, 0);
+const totalInsumos = etapas.reduce((acc, e) => acc + e.insumos, 0);
+const granTotal = totalMeta + totalInsumos;
+
+const mxn = (n: number) =>
+  n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Plan Estratégico | Ing. Hugo Álvarez Carbajal</title>
+    <style>
+      :root {
+        --bg: #0b0704;
+        --card: #170f09;
+        --border: rgba(255, 115, 0, 0.28);
+        --orange: #ff7300;
+        --orange-bright: #ff9500;
+        --text: #f6efe9;
+        --muted: #b8a89a;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body {
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        overflow: hidden;
+      }
+
+      .deck {
+        height: 100dvh;
+        overflow-y: scroll;
+        scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
+      }
+
+      .slide {
+        min-height: 100dvh;
+        width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        padding: 1.25rem 1.15rem 5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 0%, rgba(255, 115, 0, 0.16) 0%, transparent 60%);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .pill {
+        align-self: flex-start;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ff5500, #ff9500);
+        color: #fff;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        line-height: 1.15;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        line-height: 1.2;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      .subtitle {
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 0.95rem 1rem;
+      }
+
+      .card-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--orange-bright);
+        margin-bottom: 0.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .card p {
+        font-size: 0.84rem;
+        line-height: 1.45;
+        color: var(--text);
+        opacity: 0.92;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--card);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+
+      th {
+        background: rgba(255, 115, 0, 0.18);
+        color: #fff;
+        text-align: left;
+        padding: 0.65rem 0.6rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 0.65rem 0.6rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        vertical-align: top;
+      }
+
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .stage-name {
+        font-weight: 700;
+        color: #fff;
+        display: block;
+      }
+
+      .stage-date {
+        font-size: 0.7rem;
+        color: var(--orange-bright);
+        display: block;
+      }
+
+      .stage-note {
+        font-size: 0.7rem;
+        color: var(--muted);
+        display: block;
+        margin-top: 0.2rem;
+        line-height: 1.3;
+      }
+
+      .totals-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+
+      .mini-total {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.75rem;
+      }
+
+      .mini-total span {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      .mini-total strong {
+        display: block;
+        font-size: 1.1rem;
+        color: #fff;
+        margin-top: 0.15rem;
+      }
+
+      .grand-total {
+        background: linear-gradient(135deg, #ff5500 0%, #ff8c00 100%);
+        border-radius: 16px;
+        padding: 1rem 1.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff;
+        box-shadow: 0 10px 28px rgba(255, 102, 0, 0.35);
+      }
+
+      .grand-total span {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        opacity: 0.95;
+      }
+
+      .grand-total small {
+        display: block;
+        font-size: 0.72rem;
+        opacity: 0.9;
+      }
+
+      .grand-total strong {
+        font-size: 1.55rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .nav-bar {
+        position: fixed;
+        bottom: 0.85rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(21, 14, 8, 0.92);
+        border: 1px solid var(--border);
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        backdrop-filter: blur(8px);
+        z-index: 50;
+      }
+
+      .nav-btn {
+        background: rgba(255, 115, 0, 0.18);
+        border: 1px solid var(--border);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .nav-btn.primary {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+
+      .dots {
+        display: flex;
+        gap: 0.35rem;
+        padding: 0 0.25rem;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .dot.active {
+        background: var(--orange);
+        transform: scale(1.25);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" id="deck">
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide" data-index="0">
+        <div class="container">
+          <span class="pill">Salina Cruz · Ruta Estratégica</span>
+          <h1>Plan de Posicionamiento &amp; Inversión</h1>
+          <p class="subtitle">
+            Propuesta operativa dirigida al <strong>Ing. Hugo Álvarez Carbajal</strong> para coordinar comunicación digital, territorio e insumos sin fricciones fiscales.
+          </p>
+          <div class="card">
+            <div class="card-title">Objetivo de esta presentación</div>
+            <p>
+              Definir el flujo financiero por etapa electoral, optimizar la compra de utilitarios legales ante el INE y alinear la operación previa al 20 de diciembre.
+            </p>
+          </div>
+          <p class="subtitle" style="font-size: 0.78rem; text-align: center; margin-top: 0.5rem;">
+            Desliza hacia arriba para ver los consejos &darr;
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: CONSEJOS DE TARJETA E INSUMOS -->
+      <section class="slide" data-index="1">
+        <div class="container">
+          <span class="pill">01 · Consejos Clave</span>
+          <h2>Blindaje Fiscal e Insumos Ganadores</h2>
+
+          <div class="card">
+            <div class="card-title">1. Tarjeta Exclusiva de Campaña</div>
+            <p>
+              Activar una tarjeta dedicada para pauta Meta e imprenta en línea evita triangular transferencias personales, permite revisar gastos en tiempo real y facilita la comprobación ante el INE.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">2. Tiempos y Utilitarios del Partido</div>
+            <p>
+              Antes de precampaña usa material genérico del partido (bajar kits desde Oaxaca) y no gastes en gorras o playeras caras. Invierte en <strong>volantes offset ($1,600/millar)</strong> y <strong>lonas ($90/m²)</strong> sobre la marcha.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">3. Paliacates Sublimados por Lote</div>
+            <p>
+              Textil económico ($10–$15/pza en volumen) y de alta aceptación en el Istmo. Se producen en <strong>dos lotes separados</strong>: uno con leyenda <em>Precandidato</em> y otro con <em>Candidato</em>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: TABLA DE DINERO POR ETAPA Y SUMA TOTAL -->
+      <section class="slide" data-index="2">
+        <div class="container">
+          <span class="pill">02 · Presupuesto por Etapa</span>
+          <h2>Inversión Estimada</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Etapa</th>
+                  <th class="num">Meta Ads</th>
+                  <th class="num">Insumos</th>
+                  <th class="num">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {etapas.map((e) => (
+                  <tr>
+                    <td>
+                      <span class="stage-name">{e.nombre}</span>
+                      <span class="stage-date">{e.fechas}</span>
+                      <span class="stage-note">{e.detalleInsumos}</span>
+                    </td>
+                    <td class="num">{mxn(e.meta)}</td>
+                    <td class="num">{mxn(e.insumos)}</td>
+                    <td class="num" style="color: var(--orange-bright);">{mxn(e.meta + e.insumos)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="totals-box">
+            <div class="mini-total">
+              <span>Solo Pauta Meta (Todo tipo)</span>
+              <strong>{mxn(totalMeta)}</strong>
+            </div>
+            <div class="mini-total">
+              <span>Colchón Insumos Físicos</span>
+              <strong>{mxn(totalInsumos)}</strong>
+            </div>
+          </div>
+
+          <div class="grand-total">
+            <div>
+              <span>Suma Total Estimada</span>
+              <small>Operación completa · No incluye honorarios</small>
+            </div>
+            <strong>{mxn(granTotal)}</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="nav-bar" aria-label="Navegación de presentación">
+      <button type="button" class="nav-btn" id="prevBtn">&uarr;</button>
+      <div class="dots" id="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <button type="button" class="nav-btn" id="nextBtn">&darr;</button>
+      <a href="/pendientes-20" class="nav-btn primary">Día 20 &rarr;</a>
+    </nav>
+
+    <script>
+      const deck = document.getElementById('deck');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dots = Array.from(document.querySelectorAll('.dot'));
+      let current = 0;
+
+      const goTo = (idx: number) => {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides[current]?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      document.getElementById('prevBtn')?.addEventListener('click', () => goTo(current - 1));
+      document.getElementById('nextBtn')?.addEventListener('click', () => goTo(current + 1));
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Number((entry.target as HTMLElement).dataset.index || 0);
+              current = idx;
+              dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+            }
+          });
+        },
+        { root: deck, threshold: 0.6 }
+      );
+
+      slides.forEach((s) => observer.observe(s));
+    </script>
+  </body>
+</html>
