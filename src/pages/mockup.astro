@@ -1,7 +1,7 @@
 ---
 // Mockup interactivo autocontenido para demostración en vivo
 // Ubicación sugerida: src/pages/activismo-demo.astro
-const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
+const pageTitle = "Red Ciudadana | Plataforma de Campo y Buzón";
 ---
 
 <!doctype html>
@@ -18,7 +18,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
     />
   </head>
   <body>
-    <!-- Fondo animado con partículas y resplandores naranja MC -->
+    <!-- Fondo animado con resplandores naranja y textura sutil -->
     <div class="bg-canvas" aria-hidden="true">
       <div class="blob blob-1"></div>
       <div class="blob blob-2"></div>
@@ -31,6 +31,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       <button class="nav-pill active" data-target="screen-home">Inicio</button>
       <button class="nav-pill" data-target="screen-citizen">Ciudadano</button>
       <button class="nav-pill" data-target="screen-business">Empresas</button>
+      <button class="nav-pill nav-buzon" data-target="screen-buzon">Buzón Ciudadano</button>
       <button class="nav-pill nav-admin" data-target="screen-admin">Admin · Hugo Álvarez</button>
     </nav>
 
@@ -40,9 +41,15 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       ========================================================== -->
       <section id="screen-home" class="screen active">
         <div class="hero-card glass-panel">
-          <div class="badge-live">
-            <span class="pulse-dot"></span>
-            <span>PLATAFORMA DE TERRITORIO · SALINA CRUZ</span>
+          <div class="topbar-meta">
+            <div class="badge-live">
+              <span class="pulse-dot"></span>
+              <span>CAMPO Y TERRITORIO · SALINA CRUZ</span>
+            </div>
+            <button type="button" class="activist-chip" data-cycle-activist title="Simular login de activista">
+              <span>Activista:</span>
+              <strong class="activist-name-label">Sofía Ramírez</strong>
+            </button>
           </div>
 
           <h1 class="hero-title">
@@ -72,6 +79,15 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
               <span class="arrow">→</span>
             </button>
 
+            <button class="mode-card mode-card-buzon" id="btn-start-buzon">
+              <div class="mode-icon">🧡</div>
+              <div class="mode-info">
+                <strong>Buzón Ciudadano Público</strong>
+                <span>Pantalla completa naranja, sin folio, con voz o texto directo.</span>
+              </div>
+              <span class="arrow">→</span>
+            </button>
+
             <button class="mode-card mode-card-dark" id="btn-start-admin">
               <div class="mode-icon">📊</div>
               <div class="mode-info">
@@ -90,7 +106,13 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       <section id="screen-citizen" class="screen">
         <div class="wizard-container glass-panel">
           <div class="wizard-header">
-            <span class="step-tag" id="cit-step-label">PASO 1 DE 3 · IDENTIFICACIÓN</span>
+            <div class="wizard-top-row">
+              <span class="step-tag" id="cit-step-label">PASO 1 DE 3 · IDENTIFICACIÓN</span>
+              <button type="button" class="activist-chip activist-chip-sm" data-cycle-activist>
+                <span>Activista:</span>
+                <strong class="activist-name-label">Sofía Ramírez</strong>
+              </button>
+            </div>
             <div class="progress-track">
               <div class="progress-fill" id="cit-progress" style="width: 33.3%"></div>
             </div>
@@ -211,7 +233,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
           <!-- PASO 3: Escríbelo o graba tu mensaje con voz -->
           <div class="wizard-step" id="cit-step-3">
             <h2 class="step-question">Cuéntanos los detalles</h2>
-            <p class="step-hint">Escribe tu mensaje o mantén presionado el micrófono para grabar tu reporte por voz.</p>
+            <p class="step-hint">Escribe tu mensaje o toca el micrófono para grabar tu reporte por voz.</p>
 
             <div class="voice-box" id="cit-voice-box">
               <button type="button" class="mic-btn" id="cit-mic-btn" aria-label="Grabar nota de voz">
@@ -272,7 +294,13 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       <section id="screen-business" class="screen">
         <div class="wizard-container glass-panel">
           <div class="wizard-header">
-            <span class="step-tag">VINCULACIÓN EMPRESARIAL · SALINA CRUZ</span>
+            <div class="wizard-top-row">
+              <span class="step-tag">VINCULACIÓN EMPRESARIAL · SALINA CRUZ</span>
+              <button type="button" class="activist-chip activist-chip-sm" data-cycle-activist>
+                <span>Activista:</span>
+                <strong class="activist-name-label">Sofía Ramírez</strong>
+              </button>
+            </div>
             <div class="progress-track">
               <div class="progress-fill" id="biz-progress" style="width: 50%"></div>
             </div>
@@ -394,12 +422,167 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       </section>
 
       <!-- =========================================================
+           PANTALLA 2B: BUZÓN CIUDADANO PÚBLICO (PANTALLA COMPLETA,
+           SIN RECUADROS, SIN FOLIO, SIN TEMAS ELECTORALES)
+      ========================================================== -->
+      <section id="screen-buzon" class="screen">
+        <div class="buzon-open-canvas">
+          <div class="buzon-top-bar">
+            <span class="buzon-pill">BUZÓN CIUDADANO</span>
+            <button type="button" class="buzon-exit-btn" data-goto="screen-home">Salir</button>
+          </div>
+
+          <div class="buzon-progress-line">
+            <div class="buzon-progress-fill" id="buzon-progress" style="width: 33%"></div>
+          </div>
+
+          <!-- BUZÓN PASO 1: Hola, ¿cómo te llamas? + Edad + WhatsApp + Colonia -->
+          <div class="buzon-step active" id="buzon-step-1">
+            <h2 class="buzon-headline" id="buzon-greeting">Hola, ¿cómo te llamas?</h2>
+            <p class="buzon-sub">Cuéntanos quién eres, tu edad, WhatsApp y colonia para escucharte mejor.</p>
+
+            <div class="buzon-field">
+              <label for="buzon-name">Tu nombre</label>
+              <input
+                type="text"
+                id="buzon-name"
+                class="buzon-input-hero"
+                placeholder="Escribe tu nombre aquí..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="buzon-two-grid">
+              <div class="buzon-field">
+                <label for="buzon-age">Edad</label>
+                <input
+                  type="number"
+                  id="buzon-age"
+                  class="buzon-input-clean"
+                  placeholder="Ej. 29"
+                  min="15"
+                  max="99"
+                />
+              </div>
+
+              <div class="buzon-field">
+                <label for="buzon-whatsapp">WhatsApp</label>
+                <input
+                  type="tel"
+                  id="buzon-whatsapp"
+                  class="buzon-input-clean"
+                  placeholder="971 123 4567"
+                />
+              </div>
+            </div>
+
+            <div class="buzon-field">
+              <label for="buzon-colonia">Colonia o barrio</label>
+              <select id="buzon-colonia" class="buzon-input-clean">
+                <option value="Barrio Espinal">Barrio Espinal</option>
+                <option value="Colonia Cuauhtémoc">Colonia Cuauhtémoc</option>
+                <option value="Hidalgo Oriente">Hidalgo Oriente</option>
+                <option value="Colonia Petrolera">Colonia Petrolera</option>
+                <option value="Cantarranas">Cantarranas</option>
+                <option value="Colonia Guadalupe">Colonia Guadalupe</option>
+                <option value="San Pablo Sur">San Pablo Sur</option>
+                <option value="Salinas del Marqués">Salinas del Marqués</option>
+              </select>
+            </div>
+
+            <div class="buzon-actions">
+              <button type="button" class="buzon-btn-light" id="buzon-next-1">Siguiente →</button>
+            </div>
+          </div>
+
+          <!-- BUZÓN PASO 2: 6 opciones del problema en la colonia -->
+          <div class="buzon-step" id="buzon-step-2">
+            <h2 class="buzon-headline">¿Cuál es el problema en tu colonia?</h2>
+            <p class="buzon-sub">Elige la opción que mejor describe lo que pasa en tu zona.</p>
+
+            <div class="buzon-options" id="buzon-problem-list">
+              <button type="button" class="buzon-choice selected" data-value="Falta de agua potable">
+                <span>💧</span><strong>Falta de agua potable</strong>
+              </button>
+              <button type="button" class="buzon-choice" data-value="Alumbrado público">
+                <span>💡</span><strong>Alumbrado público</strong>
+              </button>
+              <button type="button" class="buzon-choice" data-value="Baches y calles">
+                <span>🛣️</span><strong>Baches y calles</strong>
+              </button>
+              <button type="button" class="buzon-choice" data-value="Seguridad vecinal">
+                <span>🛡️</span><strong>Seguridad vecinal</strong>
+              </button>
+              <button type="button" class="buzon-choice" data-value="Recolección de basura">
+                <span>🚛</span><strong>Recolección de basura</strong>
+              </button>
+              <button type="button" class="buzon-choice" data-value="Drenaje y fugas">
+                <span>🚰</span><strong>Drenaje y fugas</strong>
+              </button>
+            </div>
+
+            <div class="buzon-actions">
+              <button type="button" class="buzon-btn-ghost" id="buzon-prev-2">← Atrás</button>
+              <button type="button" class="buzon-btn-light" id="buzon-next-2">Siguiente →</button>
+            </div>
+          </div>
+
+          <!-- BUZÓN PASO 3: Cuéntame con voz o escríbelo + Enviar a buzón -->
+          <div class="buzon-step" id="buzon-step-3">
+            <h2 class="buzon-headline">Cuéntame con voz o escríbelo</h2>
+            <p class="buzon-sub">Graba tu mensaje de voz o escríbelo con tus palabras.</p>
+
+            <div class="buzon-voice-strip" id="buzon-voice-box">
+              <button type="button" class="buzon-mic-circle" id="buzon-mic-btn" aria-label="Grabar mensaje de voz">
+                🎙️
+              </button>
+              <div class="buzon-voice-copy">
+                <strong id="buzon-voice-status">Toca para grabar con voz</strong>
+                <span id="buzon-voice-timer">00:00 · Micrófono listo</span>
+              </div>
+              <div class="buzon-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="buzon-field">
+              <label for="buzon-message">O escríbelo aquí</label>
+              <textarea
+                id="buzon-message"
+                rows="3"
+                class="buzon-textarea-clean"
+                placeholder="Escribe aquí lo que quieres compartir..."
+              ></textarea>
+            </div>
+
+            <div class="buzon-actions">
+              <button type="button" class="buzon-btn-ghost" id="buzon-prev-3">← Atrás</button>
+              <button type="button" class="buzon-btn-solid" id="buzon-submit">Enviar a buzón</button>
+            </div>
+          </div>
+
+          <!-- BUZÓN PASO 4: Mensaje de agradecimiento directo sin folio -->
+          <div class="buzon-step buzon-thanks" id="buzon-step-thanks">
+            <div class="buzon-heart">🧡</div>
+            <h2 class="buzon-thanks-title">
+              Gracias. Vamos a escucharte: es muy importante para nosotros tomar en cuenta tu voz.
+            </h2>
+            <p class="buzon-thanks-sub">
+              Tu mensaje ya quedó en el buzón ciudadano.
+            </p>
+            <div class="buzon-actions center">
+              <button type="button" class="buzon-btn-light" id="buzon-again">Enviar otro mensaje</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
            PANTALLA 3: PANEL INTERNO DE ADMINISTRACIÓN
            Texto exclusivo: "Activismo Hugo Álvarez" (Sin logos)
       ========================================================== -->
       <section id="screen-admin" class="screen">
         <div class="admin-dashboard">
-          <!-- Encabezado institucional en texto puro -->
           <header class="admin-topbar glass-panel">
             <div>
               <span class="admin-kicker">TABLERO DE CONTROL TERRITORIAL · SALINA CRUZ, OAX.</span>
@@ -417,7 +600,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
             </div>
           </header>
 
-          <!-- Sub-navegación interna de las 3 vistas solicitadas -->
           <div class="admin-tabs">
             <button class="admin-tab active" data-admin-view="view-padron">
               1. Avance Padrón &amp; Problemáticas
@@ -430,10 +612,9 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
             </button>
           </div>
 
-          <!-- BLOQUE ADMIN A: AVANCE PADRÓN (30%) + MÉTRICA DE FALLAS -->
+          <!-- BLOQUE ADMIN A -->
           <div class="admin-view active" id="view-padron">
             <div class="admin-grid-2">
-              <!-- Tarjeta Avance Electoral 30% -->
               <article class="admin-card glass-panel">
                 <div class="card-head">
                   <h3>Cobertura del Padrón Electoral</h3>
@@ -462,7 +643,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
                 </div>
               </article>
 
-              <!-- Tarjeta Métricas de Problemáticas dentro de ese 30% -->
               <article class="admin-card glass-panel">
                 <div class="card-head">
                   <h3>Diagnóstico de Problemáticas (Base 30%)</h3>
@@ -514,7 +694,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
             </div>
           </div>
 
-          <!-- BLOQUE ADMIN B: CHART DE ACTIVISTAS (ORDEN DE QUIÉN HA PROMOVIDO MÁS) -->
+          <!-- BLOQUE ADMIN B -->
           <div class="admin-view" id="view-activists">
             <article class="admin-card glass-panel">
               <div class="card-head">
@@ -526,7 +706,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
                 <div class="leader-row top-1">
                   <span class="rank-badge">1</span>
                   <div class="leader-info">
-                    <strong>Paola Domínguez Reyes</strong>
+                    <strong>Sofía Ramírez</strong>
                     <small>Brigada Centro · Barrios Espinal y Cantarranas</small>
                   </div>
                   <div class="leader-bar-wrap">
@@ -586,7 +766,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
             </article>
           </div>
 
-          <!-- BLOQUE ADMIN C: TOP COLONIAS DE SALINA CRUZ CON MÁS CAPTURA -->
+          <!-- BLOQUE ADMIN C -->
           <div class="admin-view" id="view-colonias">
             <article class="admin-card glass-panel">
               <div class="card-head">
@@ -594,9 +774,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
                 <span class="pill-tag">Actualización en tiempo real</span>
               </div>
 
-              <div class="colonias-chart" id="colonias-chart-list">
-                <!-- Se renderiza y actualiza dinámicamente con JS -->
-              </div>
+              <div class="colonias-chart" id="colonias-chart-list"></div>
             </article>
           </div>
         </div>
@@ -611,10 +789,8 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         --mc-amber: #ffaa2b;
         --ink-dark: #18120e;
         --ink-muted: #5c4b3e;
-        --surface-white: rgba(255, 255, 255, 0.94);
-        --surface-glass: rgba(255, 255, 255, 0.16);
+        --surface-white: rgba(255, 255, 255, 0.95);
         --radius-xl: 28px;
-        --radius-md: 16px;
       }
 
       * {
@@ -631,9 +807,30 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         overflow-x: hidden;
         display: flex;
         flex-direction: column;
+        transition: background 0.45s ease;
       }
 
-      /* Fondo animado */
+      /* Modo pantalla completa naranja puro sin recuadros cuando está activo el Buzón */
+      body.buzon-fullscreen {
+        background: linear-gradient(155deg, #ff5e00 0%, #ff7700 55%, #ff9200 100%);
+      }
+
+      body.buzon-fullscreen .demo-switcher,
+      body.buzon-fullscreen .bg-canvas {
+        display: none;
+      }
+
+      body.buzon-fullscreen .app-shell {
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+      }
+
+      body.buzon-fullscreen .screen#screen-buzon {
+        max-width: 100%;
+        min-height: 100dvh;
+      }
+
       .bg-canvas {
         position: fixed;
         inset: 0;
@@ -693,33 +890,32 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         }
       }
 
-      /* Switcher superior para demostración */
       .demo-switcher {
         position: relative;
         z-index: 20;
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 0.5rem;
-        padding: 0.85rem 1rem 0.25rem;
+        gap: 0.45rem;
+        padding: 0.8rem 1rem 0.2rem;
       }
 
       .nav-pill {
-        border: 1px solid rgba(255, 255, 255, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.38);
         background: rgba(255, 255, 255, 0.18);
         backdrop-filter: blur(12px);
         color: #fff;
         font-family: inherit;
         font-weight: 700;
-        font-size: 0.82rem;
-        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        padding: 0.48rem 0.95rem;
         border-radius: 999px;
         cursor: pointer;
         transition: all 0.25s ease;
       }
 
       .nav-pill:hover {
-        background: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.32);
         transform: translateY(-1px);
       }
 
@@ -729,13 +925,17 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         box-shadow: 0 8px 20px rgba(150, 45, 0, 0.25);
       }
 
+      .nav-pill.nav-buzon {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.26);
+      }
+
       .nav-pill.nav-admin.active {
         background: var(--ink-dark);
         color: #fff;
         border-color: var(--ink-dark);
       }
 
-      /* Contenedor principal de pantalla completa */
       .app-shell {
         position: relative;
         z-index: 10;
@@ -750,7 +950,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         display: none;
         width: 100%;
         max-width: 720px;
-        animation: screenEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        animation: screenEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .screen#screen-admin {
@@ -764,7 +964,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       @keyframes screenEnter {
         from {
           opacity: 0;
-          transform: translateY(18px) scale(0.98);
+          transform: translateY(16px) scale(0.985);
         }
         to {
           opacity: 1;
@@ -775,13 +975,53 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       .glass-panel {
         background: var(--surface-white);
         border-radius: var(--radius-xl);
-        padding: 2rem;
+        padding: clamp(1.35rem, 3.5vw, 2.1rem);
         box-shadow:
           0 24px 60px rgba(138, 42, 0, 0.28),
           0 0 0 1px rgba(255, 255, 255, 0.65) inset;
       }
 
-      /* Pantalla Inicio */
+      .topbar-meta,
+      .wizard-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 0.95rem;
+      }
+
+      .wizard-top-row {
+        margin-bottom: 0.55rem;
+      }
+
+      /* Distintivo discreto de activista logueado */
+      .activist-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: #fff5ec;
+        border: 1px solid #ffd5b5;
+        color: #7a3e14;
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .activist-chip:hover {
+        background: #ffe8d6;
+        border-color: var(--mc-orange);
+      }
+
+      .activist-chip strong {
+        font-weight: 800;
+        color: var(--mc-orange-deep);
+      }
+
       .badge-live {
         display: inline-flex;
         align-items: center;
@@ -791,9 +1031,8 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         font-weight: 800;
         font-size: 0.72rem;
         letter-spacing: 0.06em;
-        padding: 0.45rem 0.9rem;
+        padding: 0.42rem 0.85rem;
         border-radius: 999px;
-        margin-bottom: 1.1rem;
       }
 
       .pulse-dot {
@@ -801,7 +1040,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         height: 8px;
         border-radius: 50%;
         background: var(--mc-orange);
-        box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7);
         animation: pulseRing 1.6s infinite;
       }
 
@@ -815,11 +1053,11 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       }
 
       .hero-title {
-        font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+        font-size: clamp(1.85rem, 4.5vw, 2.7rem);
         font-weight: 800;
         line-height: 1.1;
         letter-spacing: -0.03em;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.7rem;
       }
 
       .text-highlight {
@@ -828,14 +1066,14 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
 
       .hero-subtitle {
         color: var(--ink-muted);
-        font-size: 1.02rem;
+        font-size: clamp(0.95rem, 1.5vw, 1.05rem);
         line-height: 1.5;
-        margin-bottom: 1.75rem;
+        margin-bottom: 1.5rem;
       }
 
       .mode-grid {
         display: grid;
-        gap: 0.9rem;
+        gap: 0.8rem;
       }
 
       .mode-card {
@@ -847,16 +1085,21 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         background: #fff8f2;
         border: 2px solid #ffe0c7;
         border-radius: 20px;
-        padding: 1.15rem 1.25rem;
+        padding: 1rem 1.2rem;
         cursor: pointer;
         font-family: inherit;
-        transition: all 0.25s ease;
+        transition: all 0.24s ease;
       }
 
       .mode-card:hover {
         transform: translateY(-2px);
         border-color: var(--mc-orange);
         box-shadow: 0 12px 24px rgba(255, 107, 0, 0.16);
+      }
+
+      .mode-card-buzon {
+        background: linear-gradient(120deg, #fff3e6 0%, #ffe6cc 100%);
+        border-color: #ff9c4d;
       }
 
       .mode-card-dark {
@@ -870,9 +1113,9 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       }
 
       .mode-icon {
-        font-size: 1.75rem;
-        width: 50px;
-        height: 50px;
+        font-size: 1.65rem;
+        width: 48px;
+        height: 48px;
         display: grid;
         place-items: center;
         background: #fff;
@@ -888,36 +1131,34 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 0.18rem;
       }
 
       .mode-info strong {
-        font-size: 1.05rem;
+        font-size: 1.02rem;
       }
 
       .mode-info span {
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         color: var(--ink-muted);
       }
 
       .arrow {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
         font-weight: 800;
         color: var(--mc-orange);
       }
 
       /* Wizard Steps */
       .wizard-header {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.4rem;
       }
 
       .step-tag {
-        display: block;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 800;
         letter-spacing: 0.08em;
         color: var(--mc-orange-deep);
-        margin-bottom: 0.55rem;
       }
 
       .progress-track {
@@ -944,7 +1185,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       }
 
       .step-question {
-        font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+        font-size: clamp(1.45rem, 3.8vw, 2.05rem);
         font-weight: 800;
         letter-spacing: -0.025em;
         line-height: 1.15;
@@ -954,7 +1195,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       .step-hint {
         color: var(--ink-muted);
         font-size: 0.94rem;
-        margin-bottom: 1.35rem;
+        margin-bottom: 1.25rem;
       }
 
       .field-group {
@@ -977,13 +1218,13 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         border-radius: 16px;
         background: #fffcfa;
         color: var(--ink-dark);
-        transition: border-color 0.2s, box-shadow 0.2s;
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
       }
 
       .input-xl {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         font-weight: 700;
-        padding: 0.95rem 1.1rem;
+        padding: 0.92rem 1.1rem;
       }
 
       .input-lg {
@@ -996,7 +1237,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       .input-lg:focus {
         outline: none;
         border-color: var(--mc-orange);
-        box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.15);
+        box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.16);
       }
 
       .two-cols {
@@ -1005,21 +1246,20 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         gap: 0.85rem;
       }
 
-      /* 6 Opciones de Problemática */
       .options-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem;
-        margin-bottom: 1.4rem;
+        margin-bottom: 1.35rem;
       }
 
       .option-tile {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.25rem;
+        gap: 0.22rem;
         text-align: left;
-        padding: 0.95rem;
+        padding: 0.9rem;
         border-radius: 18px;
         border: 2px solid #eee0d6;
         background: #fff;
@@ -1040,14 +1280,12 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       }
 
       .tile-emoji {
-        font-size: 1.4rem;
-        margin-bottom: 0.15rem;
+        font-size: 1.35rem;
       }
 
       .tile-title {
         font-weight: 800;
-        font-size: 0.95rem;
-        color: var(--ink-dark);
+        font-size: 0.94rem;
       }
 
       .tile-desc {
@@ -1055,7 +1293,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         color: var(--ink-muted);
       }
 
-      /* Grabadora de Voz Mockup */
       .voice-box {
         display: flex;
         align-items: center;
@@ -1153,7 +1390,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         }
       }
 
-      /* Botones */
       .wizard-actions {
         display: flex;
         justify-content: space-between;
@@ -1170,8 +1406,8 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       .btn-ghost {
         font-family: inherit;
         font-weight: 800;
-        font-size: 0.98rem;
-        padding: 0.9rem 1.45rem;
+        font-size: 0.96rem;
+        padding: 0.88rem 1.4rem;
         border-radius: 16px;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -1186,7 +1422,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
 
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 14px 26px rgba(217, 78, 0, 0.38);
       }
 
       .btn-ghost {
@@ -1195,53 +1430,46 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         color: var(--ink-muted);
       }
 
-      .btn-ghost:hover {
-        background: #fff5ed;
-        color: var(--ink-dark);
-      }
-
-      /* Éxito */
       .success-step {
         text-align: center;
         padding: 1rem 0;
       }
 
       .success-check {
-        width: 74px;
-        height: 74px;
+        width: 72px;
+        height: 72px;
         border-radius: 50%;
         background: linear-gradient(135deg, #16a34a, #22c55e);
         color: #fff;
-        font-size: 2.2rem;
+        font-size: 2.1rem;
         font-weight: 800;
         display: grid;
         place-items: center;
-        margin: 0 auto 1.1rem;
-        box-shadow: 0 14px 28px rgba(22, 163, 74, 0.3);
+        margin: 0 auto 1rem;
       }
 
       .success-title {
-        font-size: 1.9rem;
+        font-size: 1.85rem;
         font-weight: 800;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.45rem;
       }
 
       .success-copy {
         color: var(--ink-muted);
         max-width: 480px;
-        margin: 0 auto 1.35rem;
+        margin: 0 auto 1.25rem;
         line-height: 1.5;
       }
 
       .folio-card {
         display: inline-flex;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: 0.22rem;
         background: #fff5ec;
         border: 1px solid #ffd4b3;
-        padding: 1rem 1.75rem;
+        padding: 1rem 1.7rem;
         border-radius: 18px;
-        margin-bottom: 1rem;
+        margin-bottom: 0.9rem;
       }
 
       .folio-card span {
@@ -1252,7 +1480,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       }
 
       .folio-card strong {
-        font-size: 1.45rem;
+        font-size: 1.4rem;
         font-weight: 800;
       }
 
@@ -1262,7 +1490,343 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       }
 
       /* =========================================================
-         ESTILOS PANEL ADMIN INTERNO
+         BUZÓN CIUDADANO PÚBLICO: PANTALLA COMPLETA NARANJA,
+         SIN RECUADROS, SIN FOLIO, SIN TEMAS ELECTORALES
+      ========================================================== */
+      .buzon-open-canvas {
+        min-height: 100dvh;
+        width: 100%;
+        padding: clamp(1.2rem, 4vw, 3rem) clamp(1.25rem, 6vw, 4.5rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #fff;
+      }
+
+      .buzon-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .buzon-pill {
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.92);
+        border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+        padding-bottom: 0.25rem;
+      }
+
+      .buzon-exit-btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        color: #fff;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.82rem;
+        padding: 0.42rem 0.95rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .buzon-exit-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .buzon-progress-line {
+        height: 4px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.25);
+        margin: 1rem 0 1.8rem;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .buzon-progress-fill {
+        height: 100%;
+        background: #fff;
+        transition: width 0.35s ease;
+      }
+
+      .buzon-step {
+        display: none;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 780px;
+        width: 100%;
+        margin: 0 auto;
+        animation: buzonFade 0.32s ease;
+      }
+
+      .buzon-step.active {
+        display: flex;
+      }
+
+      @keyframes buzonFade {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .buzon-headline {
+        font-size: clamp(2rem, 5.5vw, 3.35rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: #fff;
+        margin-bottom: 0.65rem;
+      }
+
+      .buzon-sub {
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 1.75rem;
+        line-height: 1.45;
+      }
+
+      .buzon-field {
+        margin-bottom: 1.35rem;
+      }
+
+      .buzon-field label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 0.45rem;
+      }
+
+      /* Campos abiertos sin caja cerrada: línea inferior dinámica */
+      .buzon-input-hero,
+      .buzon-input-clean,
+      .buzon-textarea-clean {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 2.5px solid rgba(255, 255, 255, 0.65);
+        color: #fff;
+        font-family: inherit;
+        padding: 0.65rem 0.25rem;
+        border-radius: 0;
+        transition: border-color 0.2s, transform 0.2s;
+      }
+
+      .buzon-input-hero {
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        font-weight: 800;
+      }
+
+      .buzon-input-clean {
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .buzon-input-clean option {
+        background: #d94e00;
+        color: #fff;
+      }
+
+      .buzon-textarea-clean {
+        font-size: 1.1rem;
+        font-weight: 600;
+        resize: vertical;
+      }
+
+      .buzon-input-hero::placeholder,
+      .buzon-input-clean::placeholder,
+      .buzon-textarea-clean::placeholder {
+        color: rgba(255, 255, 255, 0.58);
+      }
+
+      .buzon-input-hero:focus,
+      .buzon-input-clean:focus,
+      .buzon-textarea-clean:focus {
+        outline: none;
+        border-bottom-color: #fff;
+      }
+
+      .buzon-two-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .buzon-options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .buzon-choice {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.14);
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        font-family: inherit;
+        font-size: 1.02rem;
+        padding: 0.95rem 1.1rem;
+        border-radius: 999px;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.2s ease;
+      }
+
+      .buzon-choice:hover {
+        background: rgba(255, 255, 255, 0.26);
+        transform: translateY(-2px);
+      }
+
+      .buzon-choice.selected {
+        background: #fff;
+        color: #d94e00;
+        border-color: #fff;
+        box-shadow: 0 12px 24px rgba(120, 35, 0, 0.25);
+      }
+
+      .buzon-voice-strip {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 0;
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+        margin-bottom: 1.35rem;
+      }
+
+      .buzon-mic-circle {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        background: #fff;
+        color: #d94e00;
+        font-size: 1.5rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform 0.2s;
+      }
+
+      .buzon-voice-strip.recording .buzon-mic-circle {
+        background: #ffe082;
+        animation: pulseRing 1.1s infinite;
+      }
+
+      .buzon-voice-copy {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .buzon-voice-copy strong {
+        font-size: 1.05rem;
+      }
+
+      .buzon-voice-copy span {
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .buzon-eq {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 24px;
+      }
+
+      .buzon-eq span {
+        width: 4px;
+        height: 8px;
+        background: #fff;
+        border-radius: 99px;
+        opacity: 0.45;
+      }
+
+      .buzon-voice-strip.recording .buzon-eq span {
+        opacity: 1;
+        animation: eqBounce 0.55s ease-in-out infinite alternate;
+      }
+
+      .buzon-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .buzon-actions.center {
+        justify-content: center;
+      }
+
+      .buzon-btn-light,
+      .buzon-btn-solid,
+      .buzon-btn-ghost {
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 1.02rem;
+        padding: 0.95rem 1.65rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .buzon-btn-light,
+      .buzon-btn-solid {
+        background: #fff;
+        color: #d94e00;
+        border: none;
+        box-shadow: 0 12px 26px rgba(120, 35, 0, 0.22);
+      }
+
+      .buzon-btn-light:hover,
+      .buzon-btn-solid:hover {
+        transform: translateY(-2px);
+      }
+
+      .buzon-btn-ghost {
+        background: transparent;
+        color: #fff;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+      }
+
+      .buzon-thanks {
+        text-align: center;
+      }
+
+      .buzon-heart {
+        font-size: 3.2rem;
+        margin-bottom: 0.8rem;
+        animation: eqBounce 1.1s ease-in-out infinite alternate;
+      }
+
+      .buzon-thanks-title {
+        font-size: clamp(1.75rem, 4.5vw, 2.85rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 0.85rem;
+      }
+
+      .buzon-thanks-sub {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 1.5rem;
+      }
+
+      /* =========================================================
+         PANEL INTERNO ADMIN: ACTIVISMO HUGO ÁLVAREZ
       ========================================================== */
       .admin-dashboard {
         display: flex;
@@ -1291,7 +1855,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         font-size: 1.65rem;
         font-weight: 800;
         letter-spacing: -0.02em;
-        color: var(--ink-dark);
       }
 
       .admin-kpis-inline {
@@ -1348,7 +1911,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       .admin-tab.active {
         background: #fff;
         color: var(--ink-dark);
-        box-shadow: 0 8px 20px rgba(120, 35, 0, 0.2);
       }
 
       .admin-view {
@@ -1392,7 +1954,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         border-radius: 999px;
       }
 
-      /* Dona 30% Padrón */
       .padron-hero {
         display: flex;
         align-items: center;
@@ -1463,7 +2024,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         color: var(--ink-muted);
       }
 
-      /* Barras de Problemáticas */
       .metric-bars {
         display: flex;
         flex-direction: column;
@@ -1491,7 +2051,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         border-radius: 999px;
       }
 
-      /* Ranking Activistas */
       .leaderboard {
         display: flex;
         flex-direction: column;
@@ -1563,7 +2122,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         color: var(--mc-orange-deep);
       }
 
-      /* Top Colonias Chart */
       .colonias-chart {
         display: flex;
         flex-direction: column;
@@ -1605,12 +2163,14 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
 
       @media (max-width: 760px) {
         .glass-panel {
-          padding: 1.35rem;
+          padding: 1.3rem;
           border-radius: 22px;
         }
         .two-cols,
         .options-grid,
-        .admin-grid-2 {
+        .admin-grid-2,
+        .buzon-two-grid,
+        .buzon-options {
           grid-template-columns: 1fr;
         }
         .padron-hero {
@@ -1631,7 +2191,26 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
     </style>
 
     <script>
-      // Estado simulado en memoria para que la demostración reaccione en vivo
+      // Activistas de ejemplo para simular login individual por módulo
+      const activistRoster = [
+        "Sofía Ramírez",
+        "Jorge Luis Castellanos",
+        "Mariana Ortiz Villalobos",
+        "Héctor Manuel Pineda",
+      ];
+      let activistIdx = 0;
+
+      document.querySelectorAll("[data-cycle-activist]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activistIdx = (activistIdx + 1) % activistRoster.length;
+          const activeName = activistRoster[activistIdx];
+          document.querySelectorAll(".activist-name-label").forEach((el) => {
+            el.textContent = activeName;
+          });
+        });
+      });
+
+      // Estado simulado en memoria para métricas internas
       let totalCaptured = 19841;
       const coloniasData = [
         { name: "Barrio Espinal", count: 3420 },
@@ -1653,6 +2232,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         navPills.forEach((p) =>
           p.classList.toggle("active", p.getAttribute("data-target") === targetId)
         );
+        document.body.classList.toggle("buzon-fullscreen", targetId === "screen-buzon");
       }
 
       navPills.forEach((pill) => {
@@ -1671,6 +2251,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
 
       document.getElementById("btn-start-citizen")?.addEventListener("click", () => showScreen("screen-citizen"));
       document.getElementById("btn-start-business")?.addEventListener("click", () => showScreen("screen-business"));
+      document.getElementById("btn-start-buzon")?.addEventListener("click", () => showScreen("screen-buzon"));
       document.getElementById("btn-start-admin")?.addEventListener("click", () => showScreen("screen-admin"));
 
       // =========================================================
@@ -1720,7 +2301,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       document.getElementById("cit-next-2")?.addEventListener("click", () => setCitizenStep(3));
       document.getElementById("cit-prev-3")?.addEventListener("click", () => setCitizenStep(2));
 
-      // Selección de una de las 6 opciones
       document.querySelectorAll("#cit-problem-grid .option-tile").forEach((tile) => {
         tile.addEventListener("click", () => {
           document.querySelectorAll("#cit-problem-grid .option-tile").forEach((t) => t.classList.remove("selected"));
@@ -1729,8 +2309,15 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         });
       });
 
-      // Simulador de grabación de voz (Ciudadano y Empresarial)
-      function setupVoiceRecorder(btnId: string, boxId: string, statusId: string, timerId: string, textareaId: string, sampleText: string) {
+      // Grabadora de voz reutilizable
+      function setupVoiceRecorder(
+        btnId: string,
+        boxId: string,
+        statusId: string,
+        timerId: string,
+        textareaId: string,
+        sampleText: string
+      ) {
         const btn = document.getElementById(btnId);
         const box = document.getElementById(boxId);
         const status = document.getElementById(statusId);
@@ -1749,13 +2336,14 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
             interval = window.setInterval(() => {
               seconds++;
               const secStr = seconds < 10 ? `0${seconds}` : `${seconds}`;
-              if (timer) timer.textContent = `00:${secStr} · Capturando audio...`;
+              if (timer) timer.textContent = `00:${secStr} · Escuchando...`;
             }, 1000);
           } else {
             window.clearInterval(interval);
             box?.classList.remove("recording");
-            if (status) status.textContent = "✓ Nota de voz adjuntada correctamente";
-            if (timer) timer.textContent = `Audio guardado (00:${seconds < 10 ? "0" + seconds : seconds}) · Transcripción lista`;
+            const secStr = seconds < 10 ? `0${seconds}` : `${seconds}`;
+            if (status) status.textContent = "✓ Nota de voz lista";
+            if (timer) timer.textContent = `Grabación 00:${secStr} capturada`;
             if (textarea && !textarea.value.trim()) {
               textarea.value = sampleText;
             }
@@ -1769,10 +2357,9 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         "cit-voice-status",
         "cit-voice-timer",
         "cit-message",
-        "[Nota de voz transcrita] Solicitamos atención urgente en nuestra calle con el suministro y presión de agua potable."
+        "[Nota de voz] Solicitamos apoyo en la colonia para atender el reporte vecinal."
       );
 
-      // Envío ciudadano -> Actualiza métricas en vivo
       document.getElementById("cit-submit")?.addEventListener("click", () => {
         const name = citNameInput?.value.trim() || "Ciudadano";
         const coloniaSelect = document.getElementById("cit-colonia") as HTMLSelectElement;
@@ -1788,7 +2375,6 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         if (sCol) sCol.textContent = colonia;
         if (sFolio) sFolio.textContent = `#SC-2026-${Math.floor(100 + Math.random() * 899)}`;
 
-        // Incrementar contador global y de colonia
         totalCaptured++;
         const found = coloniasData.find((c) => c.name === colonia);
         if (found) found.count++;
@@ -1839,7 +2425,7 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
         "biz-voice-status",
         "biz-voice-timer",
         "biz-message",
-        "[Nota de voz empresarial] Buscamos acompañamiento para apertura y regularización de comercio local en Salina Cruz."
+        "[Nota de voz] Buscamos orientación para el negocio o apertura comercial."
       );
 
       document.getElementById("biz-submit")?.addEventListener("click", () => {
@@ -1858,6 +2444,70 @@ const pageTitle = "Red Ciudadana Salina Cruz | Demo Operativa";
       });
 
       document.getElementById("biz-reset")?.addEventListener("click", () => setBizStep(1));
+
+      // =========================================================
+      // LÓGICA BUZÓN CIUDADANO PÚBLICO (SIN FOLIO, PANTALLA COMPLETA)
+      // =========================================================
+      const buzonNameInput = document.getElementById("buzon-name") as HTMLInputElement;
+      const buzonGreeting = document.getElementById("buzon-greeting");
+      const buzonProgress = document.getElementById("buzon-progress");
+
+      buzonNameInput?.addEventListener("input", () => {
+        const v = buzonNameInput.value.trim();
+        if (buzonGreeting) {
+          buzonGreeting.textContent = v ? `Hola, ${v}` : "Hola, ¿cómo te llamas?";
+        }
+      });
+
+      document.querySelectorAll("#buzon-problem-list .buzon-choice").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#buzon-problem-list .buzon-choice").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+
+      function setBuzonStep(step: 1 | 2 | 3 | "thanks") {
+        document.querySelectorAll("#screen-buzon .buzon-step").forEach((s) => s.classList.remove("active"));
+        if (step === "thanks") {
+          document.getElementById("buzon-step-thanks")?.classList.add("active");
+          if (buzonProgress) buzonProgress.style.width = "100%";
+          return;
+        }
+        document.getElementById(`buzon-step-${step}`)?.classList.add("active");
+        if (buzonProgress) buzonProgress.style.width = `${(step / 3) * 100}%`;
+      }
+
+      document.getElementById("buzon-next-1")?.addEventListener("click", () => setBuzonStep(2));
+      document.getElementById("buzon-prev-2")?.addEventListener("click", () => setBuzonStep(1));
+      document.getElementById("buzon-next-2")?.addEventListener("click", () => setBuzonStep(3));
+      document.getElementById("buzon-prev-3")?.addEventListener("click", () => setBuzonStep(2));
+
+      setupVoiceRecorder(
+        "buzon-mic-btn",
+        "buzon-voice-box",
+        "buzon-voice-status",
+        "buzon-voice-timer",
+        "buzon-message",
+        "[Mensaje de voz] Quiero compartir lo que pasa en mi colonia."
+      );
+
+      document.getElementById("buzon-submit")?.addEventListener("click", () => {
+        const colSelect = document.getElementById("buzon-colonia") as HTMLSelectElement;
+        const colonia = colSelect?.value || "Barrio Espinal";
+        totalCaptured++;
+        const found = coloniasData.find((c) => c.name === colonia);
+        if (found) found.count++;
+        renderAdminStats();
+        setBuzonStep("thanks");
+      });
+
+      document.getElementById("buzon-again")?.addEventListener("click", () => {
+        if (buzonNameInput) buzonNameInput.value = "";
+        if (buzonGreeting) buzonGreeting.textContent = "Hola, ¿cómo te llamas?";
+        const msg = document.getElementById("buzon-message") as HTMLTextAreaElement;
+        if (msg) msg.value = "";
+        setBuzonStep(1);
+      });
 
       // =========================================================
       // LÓGICA PANEL INTERNO: ACTIVISMO HUGO ÁLVAREZ
