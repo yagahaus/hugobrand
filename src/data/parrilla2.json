@@ -1,0 +1,84 @@
+{
+  "title": "Parrilla 2 — Operación Paralela y Creadores",
+  "description": "Deadlines: Material para el diseñador, grabación en campo (20 dic) y dinámicas de IA / terceros",
+  "deadlines": [
+    {
+      "date": "2026-12-20",
+      "task": "GRABACIÓN EN CAMPO (20 de diciembre — Gira y Toma de Protesta): 1) Videoblog largo (~20 min) de La Naranjada Oaxaqueña recorriendo las 5 sedes con host(s) de tono relajado, cotorreo, slang de internet y sondeos divertidos a gente y titulares; extraer reels durante 1-2 semanas hasta fin de año. 2) Comercial/pieza de MC Istmo (fuera de La Naranjada, como ente regional) de 'Felices Fiestas' con voz en off de Vania, todos en coro y canción original del movimiento en el Istmo, grabada en la posada de cierre (~7:00 PM en Tehuantepec) para moverse a partir del 23 de diciembre hasta después de Año Nuevo. 3) Galería de fotos con ángulo divertido/chusco para La Naranjada y captura para memes/comparativos."
+    },
+    {
+      "date": "2026-12-20",
+      "task": "PRODUCCIÓN CON IA Y REUSO DE MATERIAL: La Naranjada opera como canal/creador independiente de tono naranja ('prensa libre' con libertad de vestir naranja, enfocado en jóvenes y millennials, sin parecer departamento oficial ni outsourcing caro). Editar con IA, reciclar/dar segunda vuelta con IA a clips de terceros y aspirantes de la región del Istmo (aprovechando audiencias como la de Elsa en Tehuantepec/Veracruz para conectar empatía hacia Hugo como prioridad #1) y armar memes/comparativos (ej. foto fría con diploma vs. ambiente festivo naranja). Nota: pedir a Hugo que genere material base para darle impulso."
+    },
+    {
+      "date": "2026-12-23",
+      "task": "VENTANA DE DIFUSIÓN DECEMBRINA: Activar el clip colectivo de 'Felices Fiestas' (MC Istmo) desde el 23 de diciembre y sostenerlo hasta después de Año Nuevo."
+    }
+  ],
+  "posts": [
+    {
+      "date": "2026-12-20",
+      "type": "Video",
+      "category": "La Naranjada Oaxaqueña",
+      "title": "Videoblog largo (~20 min): Gira, Sondeos y Toma de Protesta",
+      "description": "Cobertura en formato mediano (~20 minutos) de las 5 sedes y la toma de protesta con el estilo de La Naranjada Oaxaqueña: cotorreo, sondeos rápidos, juegos, slang de internet y ambiente divertido para jóvenes y millennials.",
+      "note": "Posicionar a La Naranjada Oaxaqueña como canal independiente de entretenimiento con sustancia ('estratégicamente divertido') y sembrar la expectativa hacia un futuro Naranjada Podcast, sin aparentar estructura oficial ni gasto millonario."
+    },
+    {
+      "date": "2026-12-20",
+      "type": "Imagen fija",
+      "category": "La Naranjada Oaxaqueña",
+      "title": "Galería de chusquería y comparativos editados con IA",
+      "description": "Selección de fotos espontáneas y divertidas del recorrido y la toma de protesta, acompañada de piezas/memes hechos con IA que contrasten eventos acartonados con la energía festiva naranja.",
+      "note": "Mantener el tono desenfadado y de comunidad digital, cuidando que la edición con IA se vea ágil y natural."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "Video",
+      "category": "Reels / Clips IA",
+      "title": "Extracción de Reels del Videoblog + Segunda vuelta con IA",
+      "description": "Cortes cortos sacados del video de 20 minutos y remixes/ediciones con IA a partir de clips públicos de la jornada y de perfiles de la región (como Elsa en Tehuantepec) para jalar audiencia hacia la narrativa de Hugo.",
+      "note": "No saturar en un solo día: dosificar los mejores momentos del videoblog durante la semana y hasta fin de año."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "Video",
+      "category": "MC Istmo",
+      "title": "Comercial de 'Felices Fiestas' (Posada en Tehuantepec)",
+      "description": "Pieza de MC Istmo filmada en la posada de cierre (~7:00 PM en Tehuantepec) con canción original del movimiento en el Istmo, voz en off de Vania y coro grupal de 'Felices Fiestas', circulando desde el 23 de diciembre hasta después de Año Nuevo.",
+      "note": "Se maneja desde MC Istmo (no como contenido de La Naranjada), con enfoque festivo y de temporada."
+    },
+    {
+      "date": "2026-12-24",
+      "type": "Video",
+      "category": "Efeméride",
+      "title": "Video de felicitación de Navidad",
+      "description": "Mensaje audiovisual navideño para la comunidad.",
+      "note": "Cercanía y buenos deseos decembrinos."
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Imagen fija",
+      "category": "Efeméride",
+      "title": "Imagen alusiva a la Navidad",
+      "description": "Tarjeta estática festiva.",
+      "note": "Celebración de Navidad."
+    },
+    {
+      "date": "2026-12-28",
+      "type": "Imagen fija",
+      "category": "Efeméride",
+      "title": "Día de los Santos Inocentes",
+      "description": "Post tradicional de humor ligero.",
+      "note": "Cultura popular mexicana."
+    },
+    {
+      "date": "2026-12-31",
+      "type": "Video",
+      "category": "Efeméride",
+      "title": "Video de buenos deseos del fin de año",
+      "description": "Recuento y agradecimiento de cierre de año.",
+      "note": "Balance y proyección hacia el futuro."
+    }
+  ]
+}
