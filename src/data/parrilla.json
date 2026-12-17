@@ -1,71 +1,55 @@
 {
   "title": "Parrilla de Contenido",
-  "description": "Deadlines: Material para el diseñador, cobertura de evento (Toma de Protesta 20 dic) y observaciones de cumplimiento electoral.",
+  "description": "Deadlines de video y parrilla oficial de publicación.",
   "deadlines": [
     {
-      "date": "2026-12-20",
-      "task": "CAPTURA EN CAMPO (Evento Toma de Protesta): Video vertical del momento exacto de la protesta (30-45 seg), video corto de Hugo agradeciendo y asumiendo el compromiso, 3 testimonios/frases cortas (15 seg c/u: trabajador, productor, comerciante), fotos con Comité Estatal, asistentes, saludando y salón lleno. Lista de asistentes con nombre y WhatsApp (con permiso). Sin este material no hay amplitud."
+      "date": "2026-12-21",
+      "task": "Entrega del video maestro de Hugo (llegada, protesta, mensaje y experiencia) a revisión el lunes a más tardar a las 12:00 PM."
     },
     {
-      "date": "2026-12-20",
-      "task": "SUGERENCIA DE PRODUCCIÓN (Reel Maestro): En lugar de fragmentar en varios videos donde el algoritmo pierde alcance, arma UN SOLO Reel Maestro muy bien editado: abre con una porra efusiva o grito de emoción -> mete el discurso condensado de Hugo -> viste con b-roll de gente contenta y ambiente festivo -> cierra con 2 o 3 frases cortas y vibrantes (ej. '¡Toda la colonia está con Hugo!', '¡Los pescadores estamos con Hugo!'). Nada de entrevistas largas y aburridas."
+      "date": "2026-12-21",
+      "task": "Entrega del segundo video ('Reel ciudadano' con testimonios cortos y efusivos, B-roll de Hugo y cierre en movimiento) un día antes de su publicación del martes, a las 6:00 PM."
     },
     {
-      "date": "2026-12-20",
-      "task": "REGLAS DE AMPLITUD EN REDES: Publicar entre 7:00 y 9:00 PM (hora pico en Salina Cruz). Compartir en grupos locales de Salina Cruz e Istmo con copy distinto en cada uno. Pedir a 10 asistentes clave que compartan el mismo día. Responder comentarios en la primera hora. Hashtags locales: #SalinaCruz #Istmo #MovimientoCiudadano #Oaxaca."
+      "date": "2026-12-23",
+      "task": "Fecha límite de grabación para el video de felicitación de Navidad y el video del Recap / cierre de año (se recomienda grabarlos juntos el mismo día para no saturar a Hugo)."
     },
     {
-      "date": "2026-12-20",
-      "task": "⚠️ NOTA SOBRE PAUTA (Facebook Ads): Si se mete pauta al reel (segmentado a Salina Cruz y alrededores, 18-65 años), los anuncios políticos en Meta requieren autorización de identidad obligatoria y la leyenda 'Pagado por'. Además, verificar ante el área jurídica que no se configure acto anticipado."
-    },
-    {
-      "date": "2026-12-27",
-      "task": "MÉTRICAS A MEDIR (Cierre de semana): Alcance, compartidos, comentarios, seguidores nuevos y, lo más importante, cuántos registros de WhatsApp se lograron."
-    },
-    {
-      "date": "2026-12-20",
-      "task": "PENDIENTE DE DESARROLLO (Esteban): Definir guion exacto de reel de 35-45 seg con tiempos, textos en pantalla y recomendaciones de grabación."
+      "date": "2026-12-29",
+      "task": "Fecha límite de grabación y entrega para el video de buenos deseos de Fin de Año."
     }
   ],
   "posts": [
     {
       "date": "2026-12-20",
-      "type": "Reel / Video Vertical",
+      "type": "Imagen fija / Galería",
       "category": "Cobertura de Evento",
-      "title": "Toma de Protesta (Primeras 2 horas después) ❌ [Revisar comentario fijado]",
-      "description": "Copy base: 'Hugo Álvarez tomó protesta como delegado municipal de Trabajadores y Productores en Movimiento en Salina Cruz. Un compromiso para organizar, escuchar y trabajar por quienes todos los días mueven la economía del puerto. Salina Cruz se pone en movimiento.' Etiquetar a MC Oaxaca, a Hugo y asistentes (con permiso).",
-      "note": "❌ RIESGO INE en el comentario fijado sugerido ('¿Qué es lo primero que debe atender Hugo en Salina Cruz?'): Preguntar qué debe atender un actor político suena a consulta de plataforma de gobierno/precampaña. PROPUESTA SEGURA: Cambiar el comentario fijado a algo comunitario/gremial: '¿Qué oficio, negocio o actividad productiva nos hace sentir más orgullosos en Salina Cruz? ¡Los leemos!'."
+      "title": "Galería de fotos: Toma de Protesta en Salina Cruz",
+      "description": "Publicación de galería fotográfica del evento (2 horas después de la toma de protesta) con la reseña de lo sucedido, el nombramiento de Hugo Álvarez como delegado municipal de Trabajadores y Productores en Movimiento en Salina Cruz y la cercanía con la comunidad. Sugerencia de horario de publicación: entre 7:00 PM y 9:00 PM para mayor alcance en Salina Cruz.",
+      "note": "Se publica galería fotográfica inmediata en lugar de reel para aprovechar la disponibilidad del material el mismo día. Enfoque de reseña y crónica del momento sin consultar agenda de gobierno."
     },
     {
       "date": "2026-12-21",
-      "type": "Carrusel (5 fotos)",
-      "category": "Cobertura de Evento",
-      "title": "Día 1: Agradecimiento a asistentes",
-      "description": "5 fotos: llegada, protesta, discurso, abrazos y foto con asistentes. Texto de agradecimiento genuino sin repetir el del reel.",
-      "note": "Enfocar el mensaje en el valor del encuentro ciudadano y la alegría de coincidir con amigos y familias del puerto."
+      "type": "Video",
+      "category": "Posicionamiento Personal",
+      "title": "Video maestro de Hugo: Llegada, mensaje y experiencia",
+      "description": "Reel / video principal del lunes con la llegada de Hugo, su mensaje y la experiencia de la jornada. Sugerencia de horario de publicación: entre 7:00 PM y 9:00 PM.",
+      "note": "Es el video principal y pauteable de la parrilla. Nota: si se pauta, primero se debe tramitar y contar con la autorización jurídica y de anuncio político correspondiente en Meta."
     },
     {
       "date": "2026-12-22",
-      "type": "Gráfica o Reel Corto",
-      "category": "Posicionamiento Personal",
-      "title": "Día 2: ¿Quién es Hugo Álvarez?",
-      "description": "Ingeniero del Tecnológico de Oaxaca, empresario constructor, empezó en el Mercado Ignacio Zaragoza, líder en CMIC y COPARMEX, impulsor del comercio local con HugoFest.",
-      "note": "Vender el perfil: un salinacrucense, ingeniero y empresario que conoce el trabajo y el comercio local. No usar adjetivos de campaña, solo hechos curriculares y de trayectoria."
-    },
-    {
-      "date": "2026-12-23",
-      "type": "Video Corto / Reels",
+      "type": "Video",
       "category": "Comunidad",
-      "title": "Día 3: Testimonios (Propuesta original vs. Reel Maestro)",
-      "description": "Planteamiento original: Un video por día (no todos juntos) con 3 testimonios de 15 seg (trabajador, productor, comerciante). ❌ [Cuidado con frases de voto/apoyo electoral].",
-      "note": "💡 SUGERENCIA DE ALGORITMO: Si se suben por separado se pierde retención. Lo ideal es meterlos en el Reel Maestro del Día 0 (apertura con porra -> discurso -> b-roll de fiesta -> 2 o 3 frases cortas y efusivas). ❌ RIESGO INE: Evitar frases como '¡No hay otro!' o '¡A donde quiera con Hugo!' si se perciben como apoyo electoral anticipado. PROPUESTA SEGURA: Que sean frases de identidad y ánimo gremial: '¡El Mercado está con todo!', '¡Arriba los productores de Salina Cruz!'."
+      "title": "Reel ciudadano: Testimonios efusivos y cierre en movimiento",
+      "description": "Video corto del martes con testimonios breves y llenos de energía destacando el carisma y calidad humana de Hugo ('un tipazo', 'el mejor', halagos directos sin comprometerlo jurídicamente ni plantear promesas o cargos de gobierno), vestido con B-roll de Hugo en el pleno, llegando y abrazando. Cierra con una breve voz en off: 'Muchas gracias a todos por acompañarnos. Súmense a este gran proyecto en movimiento'. Sugerencia de horario de publicación: entre 7:00 PM y 9:00 PM.",
+      "note": "Se evita cualquier frase de contienda o oferta electoral para cuidar el cumplimiento normativo; el tono celebra la cercanía y el ánimo de la gente."
     },
     {
       "date": "2026-12-24",
       "type": "Video",
       "category": "Efeméride",
       "title": "Video de felicitación de Navidad",
-      "description": "Mensaje audiovisual navideño para la comunidad.",
+      "description": "Mensaje audiovisual navideño para la comunidad. Sugerencia de horario de publicación: entre 7:00 PM y 9:00 PM.",
       "note": "Cercanía y buenos deseos decembrinos."
     },
     {
@@ -78,19 +62,19 @@
     },
     {
       "date": "2026-12-26",
-      "type": "Gráfica (Serie)",
-      "category": "Agenda Ciudadana",
-      "title": "Día 4: ❌ Propuestas concretas para Salina Cruz [RIESGO ALTO INE]",
-      "description": "Planteamiento original: Digitalizar trámites, acabar con clausuras y licencias caras, atraer inversión y generar empleo. Una propuesta por publicación, gráfica transparente sobre fondo azul.",
-      "note": "❌ RIESGO ALTO ANTE EL INE: Prohibido publicar 'propuestas de gobierno' o promesas de gestión pública (ej. acabar con clausuras, digitalizar trámites municipales) en esta etapa; es un nombramiento partidista interno y configura actos anticipados de precampaña/campaña. PROPUESTA SEGURA: Transformarlo en 'Ejes de trabajo y diagnóstico' o 'Lo que nos mueve'. En vez de prometer soluciones, exponer los temas que la red de trabajadores y productores va a estudiar y visibilizar (ej. 'La importancia de la digitalización para los comercios locales', 'Impulso al empleo local: el reto del Istmo')."
+      "type": "Imagen fija",
+      "category": "Participación Ciudadana",
+      "title": "Somos gente de trabajo: Oficios y trabajos que mueven Salina Cruz",
+      "description": "Gráfica con foto de Hugo y copy destacado 'Somos gente de trabajo', acompañada de la pregunta: '¿Qué trabajos y oficios mueven Salina Cruz? Comenta'. Invita a participar en comentarios y a sumarse al formulario/registro desde este día. Sugerencia de horario de publicación: entre 7:00 PM y 9:00 PM.",
+      "note": "Traslada el detonante participativo de la toma de protesta a este día, abriendo conversación comunitaria y captación de registros."
     },
     {
       "date": "2026-12-27",
-      "type": "Imagen fija / Story",
-      "category": "Captación",
-      "title": "Día 5: Convocatoria para sumarse",
-      "description": "Invitar a trabajadores, productores y comerciantes a sumarse. Botón o número de WhatsApp para registro.",
-      "note": "Asegurarse de que la invitación sea para 'formar parte de la red de Trabajadores y Productores' o 'acercarse a dialogar', nunca para 'sumarse a la campaña' ni pedir el voto. Incluir aviso de privacidad básico si piden datos por WhatsApp."
+      "type": "Imagen fija",
+      "category": "Agenda Ciudadana",
+      "title": "Problemáticas y participación: Digitalización, autoempleo o Tren Interoceánico",
+      "description": "Serie gráfica de microcontenido donde Hugo expone problemáticas reales en lugar de hacer promesas de campaña (por ejemplo: digitalización, autoempleo ante la falta de oferta laboral o cómo emprender en el marco del Tren Interoceánico) e invita a la ciudadanía a aportar ideas y sumar su participación al buzón/registro. Se eligen 3 temas, se publica el más fuerte este día y los otros 2 se reservan para enero. Sugerencia de horario de publicación: entre 7:00 PM y 9:00 PM.",
+      "note": "Evita actos anticipados o propuestas de gestión pública indebidas al centrarse en exponer problemáticas y recoger ideas ciudadanas, reservando material adicional para enero."
     },
     {
       "date": "2026-12-28",
@@ -102,11 +86,11 @@
     },
     {
       "date": "2026-12-29",
-      "type": "Carrusel / Video",
+      "type": "Video",
       "category": "Balance",
-      "title": "Día 7: Resumen de la semana",
-      "description": "Fotos, alcance, agradecimiento y siguiente paso (por ejemplo, primera reunión o recorrido).",
-      "note": "Mostrar continuidad organizativa para que no se vea como un evento aislado de un solo día."
+      "title": "Recap / Rewind del proyecto y cierre de año",
+      "description": "Video tipo recap/rewind con tono cercano y de agradecimiento por el cierre de año y el respaldo recibido, vestido con imágenes del crecimiento del proyecto (contrastando el inicio de pocas personas frente a la red actual de alrededor de 2,000 personas en 3 a 4 meses). Sugerencia de horario de publicación: entre 7:00 PM y 9:00 PM.",
+      "note": "Sustituye el resumen semanal por un cierre de año orgánico y emotivo que muestra el crecimiento acelerado del movimiento."
     },
     {
       "date": "2026-12-31",
